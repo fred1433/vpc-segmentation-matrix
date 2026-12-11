@@ -1,0 +1,73 @@
+{
+ "SecurityGroups": [
+  {
+   "GroupId": "sg-73a40f57867a04102",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-6679a0b7baa9a3d09",
+   "SecurityGroupArn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-73a40f57867a04102",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-af95fd86f8245bb92",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-fb5cf6e98a4fbae9d",
+   "SecurityGroupArn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-af95fd86f8245bb92",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-50e82700f1b0323c2",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-fb5cf6e98a4fbae9d",
+   "SecurityGroupArn": "arn:aws:ec2:eu-west-1:123456789012:security-group/sg-50e82700f1b0323c2",
+   "OwnerId": "123456789012",
+   "GroupName": "observer",
+   "Description": "observer",
+   "IpPermissions": []
+  }
+ ]
+}

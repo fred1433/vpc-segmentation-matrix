@@ -1,0 +1,8 @@
+Chain FORWARD (policy DROP 0 packets, 0 bytes)
+num      pkts      bytes target     prot opt in     out     source               destination         
+1          16      856 ACCEPT     0    --  *      *       0.0.0.0/0            0.0.0.0/0            ctstate RELATED,ESTABLISHED
+2           1       60 ACCEPT     6    --  *      *       10.10.1.0/24         10.10.2.20           tcp dpt:5432 /* app to db */
+3           1       60 ACCEPT     6    --  *      *       10.10.1.0/24         10.10.2.21           tcp dpt:6379 /* app to cache */
+4           3      180 ACCEPT     6    --  *      *       10.10.1.0/24         10.10.2.22           tcp dpt:2049 /* app to files */
+5           1       60 ACCEPT     0    --  *      *       10.10.1.0/24         10.10.2.0/24         /* temporary: data migration */
+6           0        0 DROP       0    --  *      *       10.10.3.0/24         10.10.2.0/24         /* staging never reaches data */

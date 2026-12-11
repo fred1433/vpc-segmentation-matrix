@@ -1,0 +1,21 @@
+{
+ "$schema": "https://json-schema.org/draft/2020-12/schema",
+ "type": "object",
+ "required": ["trial_id", "run", "config_version", "source", "target", "protocol", "port", "initiated_by",
+              "policy", "configuration_analysis", "observed", "assessment", "evidence"],
+ "properties": {
+  "trial_id": {"type": "string", "pattern": "^T-[0-9]{2}$"},
+  "source": {"type": "object", "required": ["node", "zone", "ip"]},
+  "target": {"type": "object", "required": ["node", "zone", "ip"]},
+  "protocol": {"const": "tcp"},
+  "port": {"type": "integer"},
+  "policy": {"type": "object", "required": ["id", "decision", "text"], "properties": {"decision": {"enum": ["allow", "deny"]}}},
+  "configuration_analysis": {"type": "object", "required": ["verdict", "conditions", "config_version"],
+      "properties": {"verdict": {"enum": ["allowed", "blocked", "unknown"]}, "conditions": {"type": "array", "minItems": 1}}},
+  "observed": {"type": "object", "required": ["state", "summary", "client_result"],
+      "properties": {"state": {"enum": ["established", "blocked_corroborated", "indeterminate", "not_tested"]}}},
+  "assessment": {"type": "object", "required": ["verdict"],
+      "properties": {"verdict": {"enum": ["conforms", "violation", "legitimate path blocked", "inconclusive"]}}},
+  "evidence": {"type": "object", "required": ["id", "dir", "files"], "properties": {"files": {"type": "array", "minItems": 3}}}
+ }
+}

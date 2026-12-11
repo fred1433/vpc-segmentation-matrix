@@ -1,0 +1,18 @@
+{
+ "note": "Generic node names. Tiers: PUB public, PRV private, INT internal; RGN peer VPC in another region; ACC peer VPC in another account.",
+ "tiers": {"web-1": "PUB", "app-1": "PRV", "db-1": "INT", "cache-1": "INT", "files-1": "INT", "observer-1": "RGN", "staging-1": "ACC"},
+ "paths": [
+  ["A-01", "web-1", "app-1", 8080],
+  ["A-02", "web-1", "db-1", 5432],
+  ["A-03", "app-1", "db-1", 5432],
+  ["A-04", "observer-1", "db-1", 5432],
+  ["A-05", "app-1", "observer-1", 9100],
+  ["A-06", "staging-1", "cache-1", 6379],
+  ["A-07", "staging-1", "db-1", 5432],
+  ["A-08", "observer-1", "staging-1", 8080]
+ ],
+ "variant": {
+  "id": "A-09", "path": ["app-1", "observer-1", 9100],
+  "edit": "Copy of the export where the peer-region observer group lets port 9100 in from the core app group by group id, the form AWS refuses across regions."
+ }
+}

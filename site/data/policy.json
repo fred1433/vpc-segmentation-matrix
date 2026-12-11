@@ -1,0 +1,18 @@
+{
+  "policy_id": "LAB-POL-1",
+  "note": "Written separately from the firewall configuration it is checked against. First matching statement wins; anything not listed is denied.",
+  "zones": {
+    "APP": {"name": "Application", "cidr": "10.10.1.0/24"},
+    "DAT": {"name": "Data", "cidr": "10.10.2.0/24"},
+    "STG": {"name": "Staging", "cidr": "10.10.3.0/24"}
+  },
+  "statements": [
+    {"id": "P-1", "from": "APP", "to": "DAT", "service": "db", "port": 5432, "decision": "allow", "text": "The application zone may open database sessions."},
+    {"id": "P-2", "from": "APP", "to": "DAT", "service": "cache", "port": 6379, "decision": "allow", "text": "The application zone may use the cache."},
+    {"id": "P-3", "from": "APP", "to": "DAT", "service": "files", "port": 2049, "decision": "allow", "text": "The application zone may mount the file share."},
+    {"id": "P-4", "from": "APP", "to": "DAT", "service": "admin", "port": 22, "decision": "deny", "text": "Management access to data hosts never comes from the application zone."},
+    {"id": "P-5", "from": "STG", "to": "DAT", "service": "*", "port": "*", "decision": "deny", "text": "Staging never reaches production data."},
+    {"id": "P-6", "from": "STG", "to": "APP", "service": "*", "port": "*", "decision": "deny", "text": "Staging never calls the production application."},
+    {"id": "P-7", "from": "DAT", "to": "*", "service": "*", "port": "*", "decision": "deny", "text": "Data hosts do not initiate connections to other zones."}
+  ]
+}

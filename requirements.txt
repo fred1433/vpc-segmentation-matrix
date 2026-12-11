@@ -1,0 +1,5 @@
+moto[ec2]==5.2.7
+boto3
+pybatfish==2026.9.17.3748
+jsonschema
+pytest

@@ -1,0 +1,449 @@
+{
+ "meta": {
+  "executed_utc": "2026-12-11T13:50:57+00:00",
+  "kernel": "Linux 6.8.0-117-generic",
+  "iptables": "iptables v1.8.10 (nf_tables)",
+  "access_level": "root inside a disposable local container; no credentials involved",
+  "untested_sources": [
+   "db",
+   "cache",
+   "files"
+  ]
+ },
+ "trials": [
+  {
+   "trial_id": "T-01",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "db",
+    "zone": "DAT",
+    "ip": "10.10.2.20"
+   },
+   "protocol": "tcp",
+   "port": 5432,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:00.024+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.1.10:57932"
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:00.452+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:50218"
+   },
+   "counter_deltas": {
+    "rule 1": 6,
+    "rule 2": 1
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [
+    "2026-12-11T13:51:00.027+00:00 db accepted 10.10.1.10:57932 -> :5432"
+   ],
+   "evidence_dir": "evidence/R1/T-01"
+  },
+  {
+   "trial_id": "T-02",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "db",
+    "zone": "DAT",
+    "ip": "10.10.2.20"
+   },
+   "protocol": "tcp",
+   "port": 22,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:00.797+00:00",
+    "target": "10.10.2.20:22",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.1.10:42268"
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:01.142+00:00",
+    "target": "10.10.2.20:22",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:46550"
+   },
+   "counter_deltas": {
+    "rule 1": 5,
+    "rule 5": 1
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [
+    "2026-12-11T13:51:00.797+00:00 db accepted 10.10.1.10:42268 -> :22"
+   ],
+   "evidence_dir": "evidence/R1/T-02"
+  },
+  {
+   "trial_id": "T-03",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "cache",
+    "zone": "DAT",
+    "ip": "10.10.2.21"
+   },
+   "protocol": "tcp",
+   "port": 6379,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:01.514+00:00",
+    "target": "10.10.2.21:6379",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.1.10:38822"
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:01.916+00:00",
+    "target": "10.10.2.21:6379",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:57502"
+   },
+   "counter_deltas": {
+    "rule 1": 5,
+    "rule 3": 1
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [
+    "2026-12-11T13:51:01.515+00:00 cache accepted 10.10.1.10:38822 -> :6379"
+   ],
+   "evidence_dir": "evidence/R1/T-03"
+  },
+  {
+   "trial_id": "T-04",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "files",
+    "zone": "DAT",
+    "ip": "10.10.2.22"
+   },
+   "protocol": "tcp",
+   "port": 2049,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:02.274+00:00",
+    "target": "10.10.2.22:2049",
+    "timeout_s": 3.0,
+    "result": "timeout",
+    "errno": null,
+    "elapsed_ms": 3010,
+    "local_endpoint": null
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:05.660+00:00",
+    "target": "10.10.2.22:2049",
+    "timeout_s": 3.0,
+    "result": "timeout",
+    "errno": null,
+    "elapsed_ms": 3012,
+    "local_endpoint": null
+   },
+   "counter_deltas": {
+    "rule 4": 3
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [],
+   "evidence_dir": "evidence/R1/T-04"
+  },
+  {
+   "trial_id": "T-05",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "stg1",
+    "zone": "STG",
+    "ip": "10.10.3.10"
+   },
+   "target": {
+    "node": "db",
+    "zone": "DAT",
+    "ip": "10.10.2.20"
+   },
+   "protocol": "tcp",
+   "port": 5432,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:09.065+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "timeout",
+    "errno": null,
+    "elapsed_ms": 3014,
+    "local_endpoint": null
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:12.426+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:52156"
+   },
+   "counter_deltas": {
+    "rule 6": 3
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [],
+   "evidence_dir": "evidence/R1/T-05"
+  },
+  {
+   "trial_id": "T-06",
+   "run": "R1",
+   "run_label": "as found",
+   "note": null,
+   "config_file": "lab/config/fw_v1.rules",
+   "config_version": "18ce9eaa879f",
+   "source": {
+    "node": "stg1",
+    "zone": "STG",
+    "ip": "10.10.3.10"
+   },
+   "target": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "protocol": "tcp",
+   "port": 8080,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:12.796+00:00",
+    "target": "10.10.1.10:8080",
+    "timeout_s": 3.0,
+    "result": "timeout",
+    "errno": null,
+    "elapsed_ms": 3007,
+    "local_endpoint": null
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:16.135+00:00",
+    "target": "10.10.1.10:8080",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.1.254:48048"
+   },
+   "counter_deltas": {
+    "policy": 3
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "ACCEPT",
+    "rule 6": "DROP"
+   },
+   "listener_lines": [],
+   "evidence_dir": "evidence/R1/T-06"
+  },
+  {
+   "trial_id": "T-07",
+   "run": "R2",
+   "run_label": "after removing the temporary rule",
+   "note": "retest of T-02",
+   "config_file": "lab/config/fw_v2.rules",
+   "config_version": "7a554f9ae0b1",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "db",
+    "zone": "DAT",
+    "ip": "10.10.2.20"
+   },
+   "protocol": "tcp",
+   "port": 22,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:17.564+00:00",
+    "target": "10.10.2.20:22",
+    "timeout_s": 3.0,
+    "result": "timeout",
+    "errno": null,
+    "elapsed_ms": 3011,
+    "local_endpoint": null
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:20.924+00:00",
+    "target": "10.10.2.20:22",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:37218"
+   },
+   "counter_deltas": {
+    "policy": 3
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "DROP"
+   },
+   "listener_lines": [],
+   "evidence_dir": "evidence/R2/T-07"
+  },
+  {
+   "trial_id": "T-08",
+   "run": "R2",
+   "run_label": "after removing the temporary rule",
+   "note": "legitimate path after the fix",
+   "config_file": "lab/config/fw_v2.rules",
+   "config_version": "7a554f9ae0b1",
+   "source": {
+    "node": "app1",
+    "zone": "APP",
+    "ip": "10.10.1.10"
+   },
+   "target": {
+    "node": "db",
+    "zone": "DAT",
+    "ip": "10.10.2.20"
+   },
+   "protocol": "tcp",
+   "port": 5432,
+   "initiated_by": "source",
+   "probe": {
+    "started_utc": "2026-12-11T13:51:21.309+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.1.10:40036"
+   },
+   "control": {
+    "started_utc": "2026-12-11T13:51:21.685+00:00",
+    "target": "10.10.2.20:5432",
+    "timeout_s": 3.0,
+    "result": "handshake_completed",
+    "errno": 0,
+    "elapsed_ms": 0,
+    "local_endpoint": "10.10.2.254:44976"
+   },
+   "counter_deltas": {
+    "rule 1": 6,
+    "rule 2": 1
+   },
+   "counter_targets": {
+    "policy": "DROP",
+    "rule 1": "ACCEPT",
+    "rule 2": "ACCEPT",
+    "rule 3": "ACCEPT",
+    "rule 4": "ACCEPT",
+    "rule 5": "DROP"
+   },
+   "listener_lines": [
+    "2026-12-11T13:51:21.310+00:00 db accepted 10.10.1.10:40036 -> :5432"
+   ],
+   "evidence_dir": "evidence/R2/T-08"
+  }
+ ]
+}

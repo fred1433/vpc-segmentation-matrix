@@ -1,0 +1,11 @@
+{
+ "T-02": {
+  "severity": "Medium",
+  "severity_reason": "A management port on a data host answered from the application zone, against statement P-4. Only the TCP handshake was completed: no login was attempted and no data was read, so exposure of the service behind it is not shown. Rated on the path, not on the port alone.",
+  "remediation": "Remove FORWARD rule 5 (\"temporary: data migration\"), which lets the whole application subnet reach the whole data subnet. Keep the three per-service rules. Retest tcp/22 and the database path."
+ },
+ "T-07": {
+  "severity_reason": "Retest of T-02 after the rule was removed.",
+  "remediation": "None further for this path."
+ }
+}

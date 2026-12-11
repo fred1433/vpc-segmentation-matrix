@@ -1,0 +1,211 @@
+{
+ "generated_utc": "2026-12-11T13:51:44+00:00",
+ "engine": {
+  "batfish_image": "batfish/batfish",
+  "pybatfish": "2026.09.17.3748"
+ },
+ "export_notes": [
+  "Synthetic export generated with moto, an AWS emulator. Not a live account.",
+  "emulator cannot store a cross-account group reference (ClientError); CIDR 10.2.0.0/24 used instead",
+  "emulator refused the cross-region reference: An error occurred (InvalidGroup.NotFound) when calling the AuthorizeSecurityGroupIngress operation: The security group 'sg-1ba5596b3aa3b08fa' does not exist",
+  "123456789012/us-east-1 pcx-a3ce7e5602bc61c73 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/us-east-1 pcx-a3ce7e5602bc61c73 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/us-east-1 pcx-3d9bfe4919be86158 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/us-east-1 pcx-3d9bfe4919be86158 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)",
+  "123456789012/eu-west-1 pcx-a3ce7e5602bc61c73 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/eu-west-1 pcx-a3ce7e5602bc61c73 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+  "123456789012/eu-west-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)",
+  "222222222222/us-east-1 pcx-3d9bfe4919be86158 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+  "222222222222/us-east-1 pcx-3d9bfe4919be86158 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+  "222222222222/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)"
+ ],
+ "nacl_notes": [
+  "123456789012/us-east-1 acl-883bb5568b56ca6a6: implicit rule 32767 deny added for ingress, egress (emulator returned none)"
+ ],
+ "export_summary": [
+  "Synthetic export generated with moto, an AWS emulator. Not a live account.",
+  "The emulator cannot store a security-group reference to another account; the staging rule uses the staging CIDR instead.",
+  "The emulator refused a cross-Region group reference: path A-09 adds one by hand to a copy of the export.",
+  "CidrBlockSet added from CidrBlock in 8 peering records (the emulator leaves it out; Batfish needs it).",
+  "AWS-managed prefix lists returned without their CIDRs were left out; no rule uses them.",
+  "Implicit rule 32767 (deny) added to 1 custom network ACL returned with no default entries."
+ ],
+ "unsupported_in_base": [],
+ "batfish_init_issues": [],
+ "tiers": {
+  "web-1": "PUB",
+  "app-1": "PRV",
+  "db-1": "INT",
+  "cache-1": "INT",
+  "files-1": "INT",
+  "observer-1": "RGN",
+  "staging-1": "ACC"
+ },
+ "paths": [
+  {
+   "path_id": "A-01",
+   "source": "web-1",
+   "target": "app-1",
+   "port": 8080,
+   "verdict": "allowed",
+   "batfish_forward": "ACCEPTED",
+   "batfish_reverse": "ACCEPTED",
+   "conditions": [
+    "i-f3453b5829bb172c9: ~EGRESS_ACL~eni-a2d1dbd9be16fb28e PERMITTED",
+    "subnet-d97734c5b46246204: acl-1662156b253c15015_egress PERMITTED",
+    "subnet-461d414995f21fb26: acl-1662156b253c15015_ingress PERMITTED",
+    "i-d22ea33a8cc54ee6f: ~INGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
+    "decided at the target by sg-1ba5596b3aa3b08fa (app) ingress tcp/8080 from group sg-b5d9d2c86a09895cb"
+   ]
+  },
+  {
+   "path_id": "A-02",
+   "source": "web-1",
+   "target": "db-1",
+   "port": 5432,
+   "verdict": "blocked",
+   "batfish_forward": "DENIED_IN",
+   "batfish_reverse": null,
+   "conditions": [
+    "i-f3453b5829bb172c9: ~EGRESS_ACL~eni-a2d1dbd9be16fb28e PERMITTED",
+    "subnet-d97734c5b46246204: acl-1662156b253c15015_egress PERMITTED",
+    "subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
+    "i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 DENIED",
+    "disposition DENIED_IN"
+   ]
+  },
+  {
+   "path_id": "A-03",
+   "source": "app-1",
+   "target": "db-1",
+   "port": 5432,
+   "verdict": "allowed",
+   "batfish_forward": "ACCEPTED",
+   "batfish_reverse": "ACCEPTED",
+   "conditions": [
+    "i-d22ea33a8cc54ee6f: ~EGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
+    "subnet-461d414995f21fb26: acl-1662156b253c15015_egress PERMITTED",
+    "subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
+    "i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 PERMITTED",
+    "decided at the target by sg-630e46c11af4408ef (db) ingress tcp/5432 from group sg-1ba5596b3aa3b08fa"
+   ]
+  },
+  {
+   "path_id": "A-04",
+   "source": "observer-1",
+   "target": "db-1",
+   "port": 5432,
+   "verdict": "allowed",
+   "batfish_forward": "ACCEPTED",
+   "batfish_reverse": "ACCEPTED",
+   "conditions": [
+    "i-004addd41a49bcb6a: ~EGRESS_ACL~eni-1d581c93605e0a6e1 PERMITTED",
+    "subnet-fc9c436878071ed2e: route via peering",
+    "subnet-fc9c436878071ed2e: acl-debc0bcb1fa2f0a9c_egress PERMITTED",
+    "vpc-fb5cf6e98a4fbae9d: route via peering",
+    "vpc-ce2d2cc058aeb8685: route via peering",
+    "subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
+    "i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 PERMITTED",
+    "decided at the target by sg-630e46c11af4408ef (db) ingress tcp/5432 from CIDR 10.1.0.0/16"
+   ]
+  },
+  {
+   "path_id": "A-05",
+   "source": "app-1",
+   "target": "observer-1",
+   "port": 9100,
+   "verdict": "blocked",
+   "batfish_forward": "DENIED_IN",
+   "batfish_reverse": null,
+   "conditions": [
+    "i-d22ea33a8cc54ee6f: ~EGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
+    "subnet-461d414995f21fb26: route via peering",
+    "subnet-461d414995f21fb26: acl-1662156b253c15015_egress PERMITTED",
+    "vpc-ce2d2cc058aeb8685: route via peering",
+    "vpc-fb5cf6e98a4fbae9d: route via peering",
+    "subnet-fc9c436878071ed2e: acl-debc0bcb1fa2f0a9c_ingress PERMITTED",
+    "i-004addd41a49bcb6a: ~INGRESS_ACL~eni-1d581c93605e0a6e1 DENIED",
+    "disposition DENIED_IN"
+   ]
+  },
+  {
+   "path_id": "A-06",
+   "source": "staging-1",
+   "target": "cache-1",
+   "port": 6379,
+   "verdict": "allowed",
+   "batfish_forward": "ACCEPTED",
+   "batfish_reverse": "ACCEPTED",
+   "conditions": [
+    "i-0fd00eb9ea77d8e28: ~EGRESS_ACL~eni-2005d8b67678d5ceb PERMITTED",
+    "subnet-e6fc1f79a53be182e: route via peering",
+    "subnet-e6fc1f79a53be182e: acl-a94094c9ce14836f7_egress PERMITTED",
+    "vpc-5642ffb7c9ff5dca5: route via peering",
+    "vpc-ce2d2cc058aeb8685: route via peering",
+    "subnet-861ed47fb62e25f3c: acl-883bb5568b56ca6a6_ingress PERMITTED",
+    "i-1ec5c52ad93f077d4: ~INGRESS_ACL~eni-ddb0c228c8caaeaa7 PERMITTED",
+    "decided at the target by sg-c53b6bfc446ae2962 (cache) ingress tcp/6379 from CIDR 10.2.0.0/24"
+   ]
+  },
+  {
+   "path_id": "A-07",
+   "source": "staging-1",
+   "target": "db-1",
+   "port": 5432,
+   "verdict": "blocked",
+   "batfish_forward": "DENIED_IN",
+   "batfish_reverse": null,
+   "conditions": [
+    "i-0fd00eb9ea77d8e28: ~EGRESS_ACL~eni-2005d8b67678d5ceb PERMITTED",
+    "subnet-e6fc1f79a53be182e: route via peering",
+    "subnet-e6fc1f79a53be182e: acl-a94094c9ce14836f7_egress PERMITTED",
+    "vpc-5642ffb7c9ff5dca5: route via peering",
+    "vpc-ce2d2cc058aeb8685: route via peering",
+    "subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
+    "i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 DENIED",
+    "disposition DENIED_IN"
+   ]
+  },
+  {
+   "path_id": "A-08",
+   "source": "observer-1",
+   "target": "staging-1",
+   "port": 8080,
+   "verdict": "blocked",
+   "batfish_forward": "NO_ROUTE",
+   "batfish_reverse": null,
+   "conditions": [
+    "i-004addd41a49bcb6a: ~EGRESS_ACL~eni-1d581c93605e0a6e1 PERMITTED",
+    "subnet-fc9c436878071ed2e: RoutingStepDetail NO_ROUTE",
+    "disposition NO_ROUTE"
+   ]
+  }
+ ],
+ "variant": {
+  "edit": "Copy of the export where the peer-region observer group lets port 9100 in from the core app group by group id, the form AWS refuses across regions.",
+  "issues": [
+   {
+    "kind": "cross_region_group_reference",
+    "group": "sg-50e82700f1b0323c2",
+    "references": "sg-1ba5596b3aa3b08fa",
+    "detail": "A security group in another Region cannot be referenced across an inter-Region peering; AWS requires the peer VPC CIDR. The export holds a rule AWS would not accept, so the paths through this group are unknown."
+   }
+  ],
+  "paths": [
+   {
+    "path_id": "A-09",
+    "source": "app-1",
+    "target": "observer-1",
+    "port": 9100,
+    "verdict": "unknown",
+    "batfish_forward": "DENIED_IN",
+    "batfish_reverse": null,
+    "conditions": [
+     "A security group in another Region cannot be referenced across an inter-Region peering; AWS requires the peer VPC CIDR. The export holds a rule AWS would not accept, so the paths through this group are unknown.",
+     "(Batfish alone answered DENIED_IN; not shown as a result)"
+    ]
+   }
+  ]
+ }
+}

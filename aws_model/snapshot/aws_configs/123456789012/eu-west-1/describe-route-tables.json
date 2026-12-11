@@ -1,0 +1,83 @@
+{
+ "RouteTables": [
+  {
+   "Associations": [
+    {
+     "Main": true,
+     "RouteTableAssociationId": "rtbassoc-46fa87dc868b26830",
+     "RouteTableId": "rtb-360da2529d0d05443",
+     "AssociationState": {
+      "State": "associated"
+     }
+    }
+   ],
+   "RouteTableId": "rtb-360da2529d0d05443",
+   "Routes": [
+    {
+     "DestinationCidrBlock": "172.31.0.0/16",
+     "GatewayId": "local",
+     "Origin": "CreateRouteTable",
+     "State": "active"
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-6679a0b7baa9a3d09",
+   "OwnerId": "123456789012"
+  },
+  {
+   "Associations": [
+    {
+     "Main": true,
+     "RouteTableAssociationId": "rtbassoc-d801a47b091cbad37",
+     "RouteTableId": "rtb-cf57204b88ec19b7f",
+     "AssociationState": {
+      "State": "associated"
+     }
+    }
+   ],
+   "RouteTableId": "rtb-cf57204b88ec19b7f",
+   "Routes": [
+    {
+     "DestinationCidrBlock": "10.1.0.0/16",
+     "GatewayId": "local",
+     "Origin": "CreateRouteTable",
+     "State": "active"
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-fb5cf6e98a4fbae9d",
+   "OwnerId": "123456789012"
+  },
+  {
+   "Associations": [
+    {
+     "Main": false,
+     "RouteTableAssociationId": "rtbassoc-bc11760de335a151c",
+     "RouteTableId": "rtb-2f86d71b6b06cea69",
+     "SubnetId": "subnet-fc9c436878071ed2e",
+     "AssociationState": {
+      "State": "associated"
+     }
+    }
+   ],
+   "RouteTableId": "rtb-2f86d71b6b06cea69",
+   "Routes": [
+    {
+     "DestinationCidrBlock": "10.1.0.0/16",
+     "GatewayId": "local",
+     "Origin": "CreateRouteTable",
+     "State": "active"
+    },
+    {
+     "DestinationCidrBlock": "10.0.0.0/16",
+     "Origin": "CreateRoute",
+     "State": "active",
+     "VpcPeeringConnectionId": "pcx-a3ce7e5602bc61c73"
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-fb5cf6e98a4fbae9d",
+   "OwnerId": "123456789012"
+  }
+ ]
+}

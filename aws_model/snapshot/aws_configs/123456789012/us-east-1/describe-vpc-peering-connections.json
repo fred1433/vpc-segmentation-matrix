@@ -1,0 +1,84 @@
+{
+ "VpcPeeringConnections": [
+  {
+   "AccepterVpcInfo": {
+    "CidrBlock": "10.1.0.0/16",
+    "OwnerId": "123456789012",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-fb5cf6e98a4fbae9d",
+    "Region": "eu-west-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.1.0.0/16"
+     }
+    ]
+   },
+   "RequesterVpcInfo": {
+    "CidrBlock": "10.0.0.0/16",
+    "OwnerId": "123456789012",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-ce2d2cc058aeb8685",
+    "Region": "us-east-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.0.0.0/16"
+     }
+    ]
+   },
+   "Status": {
+    "Code": "active",
+    "Message": "Active"
+   },
+   "Tags": [],
+   "VpcPeeringConnectionId": "pcx-a3ce7e5602bc61c73"
+  },
+  {
+   "AccepterVpcInfo": {
+    "CidrBlock": "10.2.0.0/16",
+    "OwnerId": "222222222222",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-5642ffb7c9ff5dca5",
+    "Region": "us-east-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.2.0.0/16"
+     }
+    ]
+   },
+   "RequesterVpcInfo": {
+    "CidrBlock": "10.0.0.0/16",
+    "OwnerId": "123456789012",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-ce2d2cc058aeb8685",
+    "Region": "us-east-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.0.0.0/16"
+     }
+    ]
+   },
+   "Status": {
+    "Code": "active",
+    "Message": "Active"
+   },
+   "Tags": [],
+   "VpcPeeringConnectionId": "pcx-3d9bfe4919be86158"
+  }
+ ]
+}

@@ -1,0 +1,118 @@
+{
+ "Reservations": [
+  {
+   "ReservationId": "r-8117247c192c6bb78",
+   "OwnerId": "123456789012",
+   "Groups": [],
+   "Instances": [
+    {
+     "Architecture": "x86_64",
+     "BlockDeviceMappings": [
+      {
+       "DeviceName": "/dev/sda1",
+       "Ebs": {
+        "AttachTime": "2026-12-11 13:51:31+00:00",
+        "DeleteOnTermination": true,
+        "Status": "attached",
+        "VolumeId": "vol-bc727098284812eca"
+       }
+      }
+     ],
+     "ClientToken": "ebb06e00-a3cd-49f9-a545-3960c280e441",
+     "EbsOptimized": false,
+     "Hypervisor": "xen",
+     "NetworkInterfaces": [
+      {
+       "Association": {},
+       "Attachment": {
+        "AttachTime": "2026-12-11 13:51:31+00:00",
+        "AttachmentId": "eni-attach-adeb3130984556147",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 0,
+        "Status": "attached",
+        "NetworkCardIndex": 0
+       },
+       "Description": "Primary network interface",
+       "Groups": [
+        {
+         "GroupId": "sg-50e82700f1b0323c2",
+         "GroupName": "observer"
+        }
+       ],
+       "Ipv6Addresses": [],
+       "MacAddress": "02:00:00:a9:47:3e",
+       "NetworkInterfaceId": "eni-1d581c93605e0a6e1",
+       "OwnerId": "123456789012",
+       "PrivateIpAddress": "10.1.0.4",
+       "PrivateIpAddresses": [
+        {
+         "Primary": true,
+         "PrivateIpAddress": "10.1.0.4"
+        }
+       ],
+       "SourceDestCheck": true,
+       "Status": "in-use",
+       "SubnetId": "subnet-fc9c436878071ed2e",
+       "VpcId": "vpc-fb5cf6e98a4fbae9d",
+       "InterfaceType": "interface"
+      }
+     ],
+     "RootDeviceName": "/dev/sda1",
+     "RootDeviceType": "ebs",
+     "SecurityGroups": [
+      {
+       "GroupId": "sg-50e82700f1b0323c2",
+       "GroupName": "observer"
+      }
+     ],
+     "SourceDestCheck": true,
+     "SriovNetSupport": "simple",
+     "StateReason": {
+      "Code": "",
+      "Message": ""
+     },
+     "Tags": [
+      {
+       "Key": "Name",
+       "Value": "observer-1"
+      }
+     ],
+     "VirtualizationType": "hvm",
+     "HibernationOptions": {},
+     "MetadataOptions": {
+      "State": "applied",
+      "HttpTokens": "optional",
+      "HttpPutResponseHopLimit": 1,
+      "HttpEndpoint": "enabled",
+      "HttpProtocolIpv6": "disabled",
+      "InstanceMetadataTags": "disabled"
+     },
+     "InstanceId": "i-004addd41a49bcb6a",
+     "ImageId": "ami-12c6146b",
+     "State": {
+      "Code": 16,
+      "Name": "running"
+     },
+     "PrivateDnsName": "ip-10-1-0-4.eu-west-1.compute.internal",
+     "StateTransitionReason": "",
+     "AmiLaunchIndex": 0,
+     "ProductCodes": [],
+     "InstanceType": "t3.micro",
+     "LaunchTime": "2026-12-11 13:51:31+00:00",
+     "Placement": {
+      "GroupName": "",
+      "Tenancy": "default",
+      "AvailabilityZone": "eu-west-1a"
+     },
+     "Platform": "windows",
+     "Monitoring": {
+      "State": "disabled"
+     },
+     "SubnetId": "subnet-fc9c436878071ed2e",
+     "VpcId": "vpc-fb5cf6e98a4fbae9d",
+     "PrivateIpAddress": "10.1.0.4"
+    }
+   ]
+  }
+ ]
+}

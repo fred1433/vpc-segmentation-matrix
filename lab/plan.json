@@ -1,0 +1,27 @@
+{
+  "nodes": [
+    {"name": "app1",  "zone": "APP", "ip": "10.10.1.10", "listen": [8080], "probe_origin": true},
+    {"name": "stg1",  "zone": "STG", "ip": "10.10.3.10", "listen": [8080], "probe_origin": true},
+    {"name": "db",    "zone": "DAT", "ip": "10.10.2.20", "listen": [5432, 22], "probe_origin": false},
+    {"name": "cache", "zone": "DAT", "ip": "10.10.2.21", "listen": [6379], "probe_origin": false},
+    {"name": "files", "zone": "DAT", "ip": "10.10.2.22", "listen": [2049], "probe_origin": false, "link_down": true,
+     "why": "Interface left down on purpose so that one result stays inconclusive."}
+  ],
+  "runs": [
+    {"run": "R1", "config": "lab/config/fw_v1.rules", "label": "as found",
+     "trials": [
+       ["T-01", "app1", "db", 5432],
+       ["T-02", "app1", "db", 22],
+       ["T-03", "app1", "cache", 6379],
+       ["T-04", "app1", "files", 2049],
+       ["T-05", "stg1", "db", 5432],
+       ["T-06", "stg1", "app1", 8080]
+     ]},
+    {"run": "R2", "config": "lab/config/fw_v2.rules", "label": "after removing the temporary rule",
+     "trials": [
+       ["T-07", "app1", "db", 22, "retest of T-02"],
+       ["T-08", "app1", "db", 5432, "legitimate path after the fix"]
+     ]}
+  ],
+  "probe_timeout_s": 3
+}

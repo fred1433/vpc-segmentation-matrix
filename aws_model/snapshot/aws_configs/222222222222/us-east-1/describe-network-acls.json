@@ -1,0 +1,117 @@
+{
+ "NetworkAcls": [
+  {
+   "Associations": [
+    {
+     "NetworkAclAssociationId": "aclassoc-5a96e1c086d9a7027",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-e49591a7760e53528"
+    },
+    {
+     "NetworkAclAssociationId": "aclassoc-b1995dc6949087217",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-e2a43cc483920fa8a"
+    },
+    {
+     "NetworkAclAssociationId": "aclassoc-ecb52e794a0f4c7e6",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-69d982c09e6bebdfc"
+    },
+    {
+     "NetworkAclAssociationId": "aclassoc-76cd1318fb079d049",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-d2e5a930238060c1a"
+    },
+    {
+     "NetworkAclAssociationId": "aclassoc-1f4698342be4c6cb7",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-1e202233c6504909a"
+    },
+    {
+     "NetworkAclAssociationId": "aclassoc-fb1dbe790a943951f",
+     "NetworkAclId": "acl-c74ad8e381f83678a",
+     "SubnetId": "subnet-f02b5ffdcf9bafd83"
+    }
+   ],
+   "Entries": [
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": true,
+     "Protocol": "-1",
+     "RuleAction": "allow",
+     "RuleNumber": 100
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": true,
+     "Protocol": "-1",
+     "RuleAction": "deny",
+     "RuleNumber": 32767
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": false,
+     "Protocol": "-1",
+     "RuleAction": "allow",
+     "RuleNumber": 100
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": false,
+     "Protocol": "-1",
+     "RuleAction": "deny",
+     "RuleNumber": 32767
+    }
+   ],
+   "IsDefault": true,
+   "NetworkAclId": "acl-c74ad8e381f83678a",
+   "Tags": [],
+   "VpcId": "vpc-965f7ca71f2abaf13",
+   "OwnerId": "222222222222"
+  },
+  {
+   "Associations": [
+    {
+     "NetworkAclAssociationId": "aclassoc-a853d33e52a512755",
+     "NetworkAclId": "acl-a94094c9ce14836f7",
+     "SubnetId": "subnet-e6fc1f79a53be182e"
+    }
+   ],
+   "Entries": [
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": true,
+     "Protocol": "-1",
+     "RuleAction": "allow",
+     "RuleNumber": 100
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": true,
+     "Protocol": "-1",
+     "RuleAction": "deny",
+     "RuleNumber": 32767
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": false,
+     "Protocol": "-1",
+     "RuleAction": "allow",
+     "RuleNumber": 100
+    },
+    {
+     "CidrBlock": "0.0.0.0/0",
+     "Egress": false,
+     "Protocol": "-1",
+     "RuleAction": "deny",
+     "RuleNumber": 32767
+    }
+   ],
+   "IsDefault": true,
+   "NetworkAclId": "acl-a94094c9ce14836f7",
+   "Tags": [],
+   "VpcId": "vpc-5642ffb7c9ff5dca5",
+   "OwnerId": "222222222222"
+  }
+ ]
+}

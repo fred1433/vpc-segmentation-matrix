@@ -1,0 +1,247 @@
+{
+ "SecurityGroups": [
+  {
+   "GroupId": "sg-ac787ce9f837a12a4",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-8639f50f52065d353",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-ac787ce9f837a12a4",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-99aa6d63d16807515",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-99aa6d63d16807515",
+   "OwnerId": "123456789012",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-b5d9d2c86a09895cb",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-b5d9d2c86a09895cb",
+   "OwnerId": "123456789012",
+   "GroupName": "web",
+   "Description": "web",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 443,
+     "ToPort": 443,
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  },
+  {
+   "GroupId": "sg-1ba5596b3aa3b08fa",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-1ba5596b3aa3b08fa",
+   "OwnerId": "123456789012",
+   "GroupName": "app",
+   "Description": "app",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 8080,
+     "ToPort": 8080,
+     "UserIdGroupPairs": [
+      {
+       "UserId": "123456789012",
+       "GroupId": "sg-b5d9d2c86a09895cb"
+      }
+     ],
+     "IpRanges": [],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  },
+  {
+   "GroupId": "sg-630e46c11af4408ef",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-630e46c11af4408ef",
+   "OwnerId": "123456789012",
+   "GroupName": "db",
+   "Description": "db",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 5432,
+     "ToPort": 5432,
+     "UserIdGroupPairs": [
+      {
+       "UserId": "123456789012",
+       "GroupId": "sg-1ba5596b3aa3b08fa"
+      }
+     ],
+     "IpRanges": [
+      {
+       "CidrIp": "10.1.0.0/16"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  },
+  {
+   "GroupId": "sg-c53b6bfc446ae2962",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-c53b6bfc446ae2962",
+   "OwnerId": "123456789012",
+   "GroupName": "cache",
+   "Description": "cache",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 6379,
+     "ToPort": 6379,
+     "UserIdGroupPairs": [
+      {
+       "UserId": "123456789012",
+       "GroupId": "sg-1ba5596b3aa3b08fa"
+      }
+     ],
+     "IpRanges": [
+      {
+       "CidrIp": "10.2.0.0/24"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  },
+  {
+   "GroupId": "sg-428e033949bb590b2",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:123456789012:security-group/sg-428e033949bb590b2",
+   "OwnerId": "123456789012",
+   "GroupName": "files",
+   "Description": "files",
+   "IpPermissions": [
+    {
+     "IpProtocol": "tcp",
+     "FromPort": 2049,
+     "ToPort": 2049,
+     "UserIdGroupPairs": [
+      {
+       "UserId": "123456789012",
+       "GroupId": "sg-1ba5596b3aa3b08fa"
+      }
+     ],
+     "IpRanges": [],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,199 @@
+{
+ "NetworkInterfaces": [
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 13:51:31+00:00",
+    "AttachmentId": "eni-attach-f91caf31999fbcbda",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-f3453b5829bb172c9",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "us-east-1a",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-b5d9d2c86a09895cb",
+     "GroupName": "web"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:b6:84:27",
+   "NetworkInterfaceId": "eni-a2d1dbd9be16fb28e",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.0.0.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.0.0.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-d97734c5b46246204",
+   "TagSet": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685"
+  },
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 13:51:31+00:00",
+    "AttachmentId": "eni-attach-cc6e5850e122a28ba",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-d22ea33a8cc54ee6f",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "us-east-1a",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-1ba5596b3aa3b08fa",
+     "GroupName": "app"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:37:2b:51",
+   "NetworkInterfaceId": "eni-158ae38ebc072acde",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.0.10.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.0.10.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-461d414995f21fb26",
+   "TagSet": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685"
+  },
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 13:51:31+00:00",
+    "AttachmentId": "eni-attach-112646671a2c3f890",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-f0a2077ccede31272",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "us-east-1a",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-630e46c11af4408ef",
+     "GroupName": "db"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:7a:d5:51",
+   "NetworkInterfaceId": "eni-909c240858bd15f32",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.0.20.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.0.20.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-610b0fd6fdfad3669",
+   "TagSet": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685"
+  },
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 13:51:31+00:00",
+    "AttachmentId": "eni-attach-7406d306653d95b6c",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-1ec5c52ad93f077d4",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "us-east-1b",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-c53b6bfc446ae2962",
+     "GroupName": "cache"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:3e:93:bd",
+   "NetworkInterfaceId": "eni-ddb0c228c8caaeaa7",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.0.21.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.0.21.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-861ed47fb62e25f3c",
+   "TagSet": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685"
+  },
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 13:51:31+00:00",
+    "AttachmentId": "eni-attach-41e5f6c440ca2fe28",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-8a9693711d3569a90",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "us-east-1c",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-428e033949bb590b2",
+     "GroupName": "files"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:2d:0e:96",
+   "NetworkInterfaceId": "eni-2ac9825129c9c2fd9",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.0.22.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.0.22.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-2aa5a52c9bd357bec",
+   "TagSet": [],
+   "VpcId": "vpc-ce2d2cc058aeb8685"
+  }
+ ]
+}

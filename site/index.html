@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Segmentation control register: a local lab, traced to its evidence</title>
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Barlow:wght@400;500;600&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<header class="sheet-head" aria-label="Register header">
+  <div class="sheet-head__name">Segmentation control register</div>
+  <dl class="sheet-head__fields">
+    <div><dt>Lab run</dt><dd id="hd-run"></dd></div>
+    <div><dt>Firewall versions</dt><dd id="hd-versions"></dd></div>
+    <div><dt>Trials</dt><dd id="hd-trials"></dd></div>
+  </dl>
+</header>
+
+<main>
+<section class="opening" aria-labelledby="title">
+  <div class="opening__text">
+    <h1 id="title">Trace each network test to its evidence.</h1>
+    <p class="provenance">Local lab demonstration · Synthetic assets</p>
+    <p class="lede">Three zones in a local lab, a firewall left with one temporary rule, and eight TCP trials before and after removing it. Each location in the register below holds the written policy, what the firewall configuration allows, what the trial observed, the assessment, and the raw files behind it.</p>
+  </div>
+
+  <figure class="film" id="film" data-film-slot>
+    <div class="film__frame">
+      <div class="film__slot">
+        <span class="film__mark" aria-hidden="true"></span>
+        <span class="film__note">Walkthrough film: one location, from the open path to the retest</span>
+      </div>
+    </div>
+  </figure>
+
+  <aside class="key" aria-label="How to read a location">
+    <h2 class="key__title">Reading a location</h2>
+    <ul class="key__list">
+      <li><span class="st st--established" aria-hidden="true"></span><b>Connection established.</b> The handshake completed and the target logged the source.</li>
+      <li><span class="st st--blocked" aria-hidden="true"></span><b>Blocked, corroborated.</b> No answer, the firewall's drop counter rose, and the service answered a control attempt.</li>
+      <li><span class="st st--indeterminate" aria-hidden="true"></span><b>Inconclusive.</b> No answer, and nothing tells a filter from a host that is down.</li>
+      <li><span class="st st--untested" aria-hidden="true"></span><b>Not tested.</b> No trial from this zone; never filled from the reverse direction.</li>
+      <li><span class="viol-swatch" aria-hidden="true"></span><b>Policy violation.</b> Red is used for nothing else.</li>
+    </ul>
+  </aside>
+</section>
+
+<section class="register" id="register" aria-labelledby="reg-title">
+  <div class="register__bar">
+    <h2 id="reg-title" class="section-title">Zone to zone, as tested</h2>
+    <div class="filter" role="group" aria-label="Show service">
+      <span class="filter__label">Service</span>
+      <button type="button" data-svc="all" aria-pressed="true">All</button>
+      <button type="button" data-svc="db" aria-pressed="false">db</button>
+      <button type="button" data-svc="admin" aria-pressed="false">admin</button>
+      <button type="button" data-svc="cache" aria-pressed="false">cache</button>
+      <button type="button" data-svc="files" aria-pressed="false">files</button>
+      <button type="button" data-svc="web" aria-pressed="false">web</button>
+    </div>
+  </div>
+  <div class="register__body">
+    <div class="rack" id="rack" role="grid" aria-label="Segmentation matrix: source zones by destination service"></div>
+    <article class="slip" id="slip" aria-live="polite"></article>
+  </div>
+</section>
+
+<section class="report" id="report" aria-labelledby="rep-title">
+  <h2 id="rep-title" class="section-title">Report entry for the selected location</h2>
+  <p class="report__hint">Written by the tool from the stored outputs. It follows the selection above.</p>
+  <div class="report__page" id="report-page"></div>
+</section>
+
+<section class="scope" id="scope" aria-labelledby="scope-title">
+  <h2 id="scope-title" class="section-title">Scope, method, limits</h2>
+
+  <details class="fold" id="fold-aws">
+    <summary>The same matrix on an AWS export: configuration analysis only</summary>
+    <div class="fold__body" id="aws-body"></div>
+  </details>
+
+  <details class="fold">
+    <summary>The read-only export it takes, per account and per Region</summary>
+    <div class="fold__body">
+      <p>Nothing here asks for access to an account. The analysis reads the JSON these commands print, run once per account and per Region with a read-only role, saved under <code>aws_configs/&lt;account&gt;/&lt;region&gt;/</code>.</p>
+      <pre class="cmds" id="cmds"></pre>
+      <p>Customer-managed prefix lists keep their entries elsewhere (<code>aws ec2 get-managed-prefix-list-entries</code>); this demo flags any rule that uses one as unknown instead of guessing.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Method, and where each part sits in NIST SP 800-115 and PTES</summary>
+    <div class="fold__body">
+      <table class="map">
+        <thead><tr><th scope="col">Part of a result</th><th scope="col">What produces it here</th><th scope="col">NIST SP 800-115</th></tr></thead>
+        <tbody>
+          <tr><td>Configuration analysis</td><td>Lab: the firewall ruleset read rule by rule. AWS: Batfish on the export.</td><td>§3.3 Ruleset Review</td></tr>
+          <tr><td>Observed result</td><td>One TCP connection attempt per trial, counters read before and after, a control attempt from the firewall.</td><td>§4.1 Network Discovery, §4.2 Network Port and Service Identification</td></tr>
+          <tr><td>Lateral movement, privilege escalation</td><td>Not performed in this demonstration. Each report entry says so under its own heading.</td><td>§5.2.1 Penetration Testing Phases</td></tr>
+          <tr><td>Report entry</td><td>Generated from the stored outputs, with the trial and evidence identifiers.</td><td>§8.2 Reporting</td></tr>
+        </tbody>
+      </table>
+      <p>PTES sections, for teams that name it instead: Pre-engagement Interactions, Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation, Post Exploitation, Reporting. This demonstration touches the network part of Vulnerability Analysis and the Reporting section, not the method as a whole.</p>
+      <p class="src">NIST SP 800-115, final, September 2008: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">csrc.nist.gov/pubs/sp/800/115/final</a>. Section numbers and titles checked in the official PDF on 11 Dec 2026.</p>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>What this cannot see</summary>
+    <div class="fold__body">
+      <ul class="limits">
+        <li>Rules enforced inside a Kubernetes cluster, such as network policies or security groups assigned to pods: they are not in the EC2 export.</li>
+        <li>Identity policies. A blocked network path says nothing about what a role can call through an AWS API.</li>
+        <li>Paths through managed services and endpoints that do not appear as a network interface in the export.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="fold">
+    <summary>Reproduce every number on this page</summary>
+    <div class="fold__body" id="repro"></div>
+  </details>
+</section>
+</main>
+
+<footer class="foot">
+  <p class="foot__who">Built by Frederic de Lavenne de Choulot.</p>
+  <p>Questions or corrections, in writing: <a href="mailto:frederic@theaipipe.com">frederic@theaipipe.com</a></p>
+  <p class="foot__call">If you would rather talk: <a href="https://cal.theaipipe.com">cal.theaipipe.com</a></p>
+</footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

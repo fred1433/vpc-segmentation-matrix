@@ -1,9 +1,9 @@
 {
- "started_utc": "2026-12-11T13:51:02.274+00:00",
+ "started_utc": "2026-12-11T14:19:18.355+00:00",
  "target": "10.10.2.22:2049",
  "timeout_s": 3.0,
  "result": "timeout",
  "errno": null,
- "elapsed_ms": 3010,
+ "elapsed_ms": 3007,
  "local_endpoint": null
 }

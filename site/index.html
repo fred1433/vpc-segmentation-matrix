@@ -28,7 +28,7 @@
   <div class="opening__text">
     <h1 id="title">Trace each network test to its evidence.</h1>
     <p class="provenance">Local lab demonstration · Synthetic assets</p>
-    <p class="lede">Three zones in a local lab, a firewall left with one temporary rule, and eight TCP trials before and after removing it. Each location in the register below holds the written policy, what the firewall configuration allows, what the trial observed, the assessment, and the raw files behind it.</p>
+    <p class="lede">Eight TCP trials in a local lab. One forbidden connection was observed, fixed, and retested. Open a location to inspect its policy, result, report, and raw evidence.</p>
   </div>
 
   <figure class="film" id="film" data-film-slot>
@@ -43,9 +43,9 @@
   <aside class="key" aria-label="How to read a location">
     <h2 class="key__title">Reading a location</h2>
     <ul class="key__list">
-      <li><span class="st st--established" aria-hidden="true"></span><b>Connection established.</b> The handshake completed and the target logged the source.</li>
+      <li><span class="st st--established" aria-hidden="true"></span><b>Connection established.</b> The handshake completed; the slip says whether the target logged the source.</li>
       <li><span class="st st--blocked" aria-hidden="true"></span><b>Blocked, corroborated.</b> No answer, the firewall's drop counter rose, and the service answered a control attempt.</li>
-      <li><span class="st st--indeterminate" aria-hidden="true"></span><b>Inconclusive.</b> No answer, and nothing tells a filter from a host that is down.</li>
+      <li><span class="st st--indeterminate" aria-hidden="true"></span><b>Inconclusive.</b> No answer, and the evidence does not show a filter. When the firewall counted the attempt as passed, the slip says so.</li>
       <li><span class="st st--untested" aria-hidden="true"></span><b>Not tested.</b> No trial for this location; never filled from the reverse direction.</li>
       <li><span class="viol-swatch" aria-hidden="true"></span><b>Policy violation.</b> Red is used for nothing else.</li>
     </ul>
@@ -73,7 +73,7 @@
 
 <section class="report" id="report" aria-labelledby="rep-title">
   <h2 id="rep-title" class="section-title">Report entry for the selected location</h2>
-  <p class="report__hint">Written by the tool from the stored outputs. It follows the selection above.</p>
+  <p class="report__hint">Written by the tool from the stored outputs. It follows the selected location and trial.</p>
   <div class="report__page" id="report-page"></div>
 </section>
 
@@ -81,7 +81,7 @@
   <h2 id="scope-title" class="section-title">Scope, method, limits</h2>
 
   <details class="fold" id="fold-aws">
-    <summary>The same matrix on an AWS export: configuration analysis only</summary>
+    <summary>Same register format on a synthetic AWS export: configuration analysis only</summary>
     <div class="fold__body" id="aws-body"></div>
   </details>
 
@@ -106,8 +106,8 @@
           <tr><td>Report entry</td><td>Generated from the stored outputs, with the trial and evidence identifiers.</td><td>§8.2 Reporting</td></tr>
         </tbody>
       </table>
-      <p>PTES sections, for teams that name it instead: Pre-engagement Interactions, Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation, Post Exploitation, Reporting. This demonstration touches the network part of Vulnerability Analysis and the Reporting section, not the method as a whole.</p>
-      <p class="src">NIST SP 800-115, final, September 2008: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">csrc.nist.gov/pubs/sp/800/115/final</a>. Section numbers and titles checked in the official PDF on 11 Dec 2026.</p>
+      <p>PTES sections, for teams that name it instead: Pre-engagement Interactions, Intelligence Gathering, Threat Modeling, Vulnerability Analysis, Exploitation, Post Exploitation, Reporting. This demonstration touches the network part of <a href="https://pentest-standard.readthedocs.io/en/latest/vulnerability_analysis.html">Vulnerability Analysis</a> and the <a href="https://pentest-standard.readthedocs.io/en/latest/reporting.html">Reporting</a> section, not the method as a whole.</p>
+      <p class="src">NIST SP 800-115, final, September 2008: <a href="https://csrc.nist.gov/pubs/sp/800/115/final">csrc.nist.gov/pubs/sp/800/115/final</a> (<a href="https://nvlpubs.nist.gov/nistpubs/Legacy/SP/nistspecialpublication800-115.pdf">PDF</a>). Section numbers, titles and the §3.3 quotation checked in the official PDF on 11 Dec 2026.</p>
     </div>
   </details>
 
@@ -115,7 +115,8 @@
     <summary>What this cannot see</summary>
     <div class="fold__body">
       <ul class="limits">
-        <li>Rules enforced inside a Kubernetes cluster, such as network policies or security groups assigned to pods: they are not in the EC2 export.</li>
+        <li>Kubernetes NetworkPolicies and pod-level enforcement are outside this demo's model. Pod security groups may appear on EC2 branch interfaces, but that does not establish complete Kubernetes reachability.</li>
+        <li>With restricted access, a timeout remains inconclusive unless independent evidence corroborates the filtering. The lab reads firewall counters and runs a control from the firewall; an engagement may not offer either.</li>
         <li>Identity policies. A blocked network path says nothing about what a role can call through an AWS API.</li>
         <li>Paths through managed services and endpoints that do not appear as a network interface in the export.</li>
       </ul>

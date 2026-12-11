@@ -1,6 +1,6 @@
 {
  "meta": {
-  "executed_utc": "2026-12-11T13:50:57+00:00",
+  "executed_utc": "2026-12-11T14:19:09+00:00",
   "kernel": "Linux 6.8.0-117-generic",
   "iptables": "iptables v1.8.10 (nf_tables)",
   "access_level": "root inside a disposable local container; no credentials involved",
@@ -135,7 +135,7 @@
     "timeout_s": 3.0,
     "client_result": "handshake_completed",
     "elapsed_ms": 0,
-    "started_utc": "2026-12-11T13:51:00.024+00:00"
+    "started_utc": "2026-12-11T14:19:15.138+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -196,7 +196,7 @@
     "timeout_s": 3.0,
     "client_result": "handshake_completed",
     "elapsed_ms": 0,
-    "started_utc": "2026-12-11T13:51:00.797+00:00"
+    "started_utc": "2026-12-11T14:19:16.582+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -260,7 +260,7 @@
     "timeout_s": 3.0,
     "client_result": "handshake_completed",
     "elapsed_ms": 0,
-    "started_utc": "2026-12-11T13:51:01.514+00:00"
+    "started_utc": "2026-12-11T14:19:17.554+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -314,15 +314,18 @@
    },
    "observed": {
     "state": "indeterminate",
-    "summary": "No answer within 3 s (timeout); no drop counter rose and the control attempt from the firewall also failed (timeout), so the cause cannot be told apart",
+    "summary": "No answer within 3 s (timeout). The firewall passed the attempt (rule 4 ACCEPT +3) and the target stayed silent; the control attempt from the firewall also failed (timeout). Not filtered by the firewall; whether the service is reachable is unknown",
     "corroboration": {
      "drop_counters": [],
+     "accept_counters": {
+      "rule 4": 3
+     },
      "control": "timeout"
     },
     "timeout_s": 3.0,
     "client_result": "timeout",
-    "elapsed_ms": 3010,
-    "started_utc": "2026-12-11T13:51:02.274+00:00"
+    "elapsed_ms": 3007,
+    "started_utc": "2026-12-11T14:19:18.355+00:00"
    },
    "config_and_observation_agree": null,
    "assessment": {
@@ -385,8 +388,8 @@
     },
     "timeout_s": 3.0,
     "client_result": "timeout",
-    "elapsed_ms": 3014,
-    "started_utc": "2026-12-11T13:51:09.065+00:00"
+    "elapsed_ms": 3005,
+    "started_utc": "2026-12-11T14:19:25.045+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -450,7 +453,7 @@
     "timeout_s": 3.0,
     "client_result": "timeout",
     "elapsed_ms": 3007,
-    "started_utc": "2026-12-11T13:51:12.796+00:00"
+    "started_utc": "2026-12-11T14:19:28.741+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -513,8 +516,8 @@
     },
     "timeout_s": 3.0,
     "client_result": "timeout",
-    "elapsed_ms": 3011,
-    "started_utc": "2026-12-11T13:51:17.564+00:00"
+    "elapsed_ms": 3007,
+    "started_utc": "2026-12-11T14:19:33.770+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {
@@ -577,7 +580,7 @@
     "timeout_s": 3.0,
     "client_result": "handshake_completed",
     "elapsed_ms": 0,
-    "started_utc": "2026-12-11T13:51:21.309+00:00"
+    "started_utc": "2026-12-11T14:19:37.528+00:00"
    },
    "config_and_observation_agree": true,
    "assessment": {

@@ -1,0 +1,118 @@
+{
+ "Reservations": [
+  {
+   "ReservationId": "r-74bfa3eff6f051f54",
+   "OwnerId": "222222222222",
+   "Groups": [],
+   "Instances": [
+    {
+     "Architecture": "x86_64",
+     "BlockDeviceMappings": [
+      {
+       "DeviceName": "/dev/sda1",
+       "Ebs": {
+        "AttachTime": "2026-12-11 14:20:07+00:00",
+        "DeleteOnTermination": true,
+        "Status": "attached",
+        "VolumeId": "vol-d9bcdf449fc29ed04"
+       }
+      }
+     ],
+     "ClientToken": "f6300450-506b-4c37-9462-296d219009ce",
+     "EbsOptimized": false,
+     "Hypervisor": "xen",
+     "NetworkInterfaces": [
+      {
+       "Association": {},
+       "Attachment": {
+        "AttachTime": "2026-12-11 14:20:07+00:00",
+        "AttachmentId": "eni-attach-a3ee5b9da85589711",
+        "DeleteOnTermination": false,
+        "DeviceIndex": 0,
+        "Status": "attached",
+        "NetworkCardIndex": 0
+       },
+       "Description": "Primary network interface",
+       "Groups": [
+        {
+         "GroupId": "sg-8e4920fb761a8e85c",
+         "GroupName": "staging-app"
+        }
+       ],
+       "Ipv6Addresses": [],
+       "MacAddress": "02:00:00:85:7f:88",
+       "NetworkInterfaceId": "eni-b1d7dd7536e535a67",
+       "OwnerId": "222222222222",
+       "PrivateIpAddress": "10.2.0.4",
+       "PrivateIpAddresses": [
+        {
+         "Primary": true,
+         "PrivateIpAddress": "10.2.0.4"
+        }
+       ],
+       "SourceDestCheck": true,
+       "Status": "in-use",
+       "SubnetId": "subnet-6ad90d1e88c1ecbea",
+       "VpcId": "vpc-a3c1b113156ffe16d",
+       "InterfaceType": "interface"
+      }
+     ],
+     "RootDeviceName": "/dev/sda1",
+     "RootDeviceType": "ebs",
+     "SecurityGroups": [
+      {
+       "GroupId": "sg-8e4920fb761a8e85c",
+       "GroupName": "staging-app"
+      }
+     ],
+     "SourceDestCheck": true,
+     "SriovNetSupport": "simple",
+     "StateReason": {
+      "Code": "",
+      "Message": ""
+     },
+     "Tags": [
+      {
+       "Key": "Name",
+       "Value": "staging-1"
+      }
+     ],
+     "VirtualizationType": "hvm",
+     "HibernationOptions": {},
+     "MetadataOptions": {
+      "State": "applied",
+      "HttpTokens": "optional",
+      "HttpPutResponseHopLimit": 1,
+      "HttpEndpoint": "enabled",
+      "HttpProtocolIpv6": "disabled",
+      "InstanceMetadataTags": "disabled"
+     },
+     "InstanceId": "i-173a2fa513551e6ef",
+     "ImageId": "ami-12c6146b",
+     "State": {
+      "Code": 16,
+      "Name": "running"
+     },
+     "PrivateDnsName": "ip-10-2-0-4.ec2.internal",
+     "StateTransitionReason": "",
+     "AmiLaunchIndex": 0,
+     "ProductCodes": [],
+     "InstanceType": "t3.micro",
+     "LaunchTime": "2026-12-11 14:20:07+00:00",
+     "Placement": {
+      "GroupName": "",
+      "Tenancy": "default",
+      "AvailabilityZone": "us-east-1a"
+     },
+     "Platform": "windows",
+     "Monitoring": {
+      "State": "disabled"
+     },
+     "SubnetId": "subnet-6ad90d1e88c1ecbea",
+     "VpcId": "vpc-a3c1b113156ffe16d",
+     "PrivateIpAddress": "10.2.0.4"
+    }
+   ]
+  }
+ ]
+}

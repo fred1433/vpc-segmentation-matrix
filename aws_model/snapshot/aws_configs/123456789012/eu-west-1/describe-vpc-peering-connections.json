@@ -9,7 +9,7 @@
      "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
      "AllowEgressFromLocalVpcToRemoteClassicLink": false
     },
-    "VpcId": "vpc-9795461a5c4022693",
+    "VpcId": "vpc-bcc3b205880d96fd6",
     "Region": "eu-west-1",
     "CidrBlockSet": [
      {
@@ -25,7 +25,7 @@
      "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
      "AllowEgressFromLocalVpcToRemoteClassicLink": false
     },
-    "VpcId": "vpc-345e4fd5dc329b695",
+    "VpcId": "vpc-5432864b4e94fca21",
     "Region": "us-east-1",
     "CidrBlockSet": [
      {
@@ -38,7 +38,7 @@
     "Message": "Active"
    },
    "Tags": [],
-   "VpcPeeringConnectionId": "pcx-21953d846c86cbac2"
+   "VpcPeeringConnectionId": "pcx-0d862b6fe0f78619f"
   }
  ]
 }

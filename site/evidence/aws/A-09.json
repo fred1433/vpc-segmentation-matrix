@@ -1,0 +1,728 @@
+{
+ "path_id": "A-09",
+ "snapshot": "aws_model/snapshot_variant",
+ "snapshot_sha256": "5d458893cf5653174c8f353b085748f29f62287a1e17ada340b21bcab2911a6e",
+ "query": {
+  "question": "bidirectionalTraceroute",
+  "startLocation": "i-fa4fbb4693c5906f8",
+  "dstIps": "10.1.0.4",
+  "ipProtocols": [
+   "tcp"
+  ],
+  "dstPorts": "9100"
+ },
+ "batfish_answer": {
+  "answerElements": [
+   {
+    "class": "org.batfish.datamodel.table.TableAnswerElement",
+    "metadata": {
+     "columnMetadata": [
+      {
+       "description": "The forward flow.",
+       "isKey": true,
+       "isValue": false,
+       "name": "Forward_Flow",
+       "schema": "Flow"
+      },
+      {
+       "description": "The forward traces.",
+       "isKey": false,
+       "isValue": true,
+       "name": "Forward_Traces",
+       "schema": "List<Trace>"
+      },
+      {
+       "description": "Sessions initialized by the forward trace.",
+       "isKey": true,
+       "isValue": false,
+       "name": "New_Sessions",
+       "schema": "List<String>"
+      },
+      {
+       "description": "The reverse flow.",
+       "isKey": true,
+       "isValue": false,
+       "name": "Reverse_Flow",
+       "schema": "Flow"
+      },
+      {
+       "description": "The reverse traces.",
+       "isKey": false,
+       "isValue": true,
+       "name": "Reverse_Traces",
+       "schema": "List<Trace>"
+      }
+     ],
+     "textDesc": "Bidirectional paths for flow ${Forward_Flow}"
+    },
+    "excludedRows": [],
+    "rows": [
+     {
+      "Forward_Flow": {
+       "dscp": 0,
+       "dstIp": "10.1.0.4",
+       "dstPort": 9100,
+       "ecn": 0,
+       "fragmentOffset": 0,
+       "ingressNode": "i-fa4fbb4693c5906f8",
+       "ingressVrf": "default",
+       "ipProtocol": "TCP",
+       "packetLength": 512,
+       "srcIp": "10.0.10.4",
+       "srcPort": 49152,
+       "state": "NEW",
+       "tag": "tag",
+       "tcpFlagsAck": 0,
+       "tcpFlagsCwr": 0,
+       "tcpFlagsEce": 0,
+       "tcpFlagsFin": 0,
+       "tcpFlagsPsh": 0,
+       "tcpFlagsRst": 0,
+       "tcpFlagsSyn": 1,
+       "tcpFlagsUrg": 0
+      },
+      "Forward_Traces": [
+       {
+        "disposition": "DENIED_IN",
+        "hops": [
+         {
+          "node": {
+           "id": "node-i-fa4fbb4693c5906f8",
+           "name": "i-fa4fbb4693c5906f8"
+          },
+          "steps": [
+           {
+            "type": "Originate",
+            "action": "ORIGINATED",
+            "detail": {
+             "originatingVrf": "default"
+            }
+           },
+           {
+            "type": "Routing",
+            "action": "FORWARDED",
+            "detail": {
+             "arpIp": "10.0.10.1",
+             "forwardingDetail": {
+              "type": "ForwardedOutInterface",
+              "outputInterface": "eni-c6f73351d2e4c5dfc",
+              "resolvedNextHopIp": "10.0.10.1"
+             },
+             "outputInterface": "eni-c6f73351d2e4c5dfc",
+             "routes": [
+              {
+               "admin": 1,
+               "metric": 0,
+               "network": "0.0.0.0/0",
+               "nextHop": {
+                "type": "ip",
+                "ip": "10.0.10.1"
+               },
+               "nextHopIp": "10.0.10.1",
+               "protocol": "static"
+              }
+             ],
+             "vrf": "default"
+            }
+           },
+           {
+            "type": "Filter",
+            "action": "PERMITTED",
+            "detail": {
+             "filter": "~EGRESS_ACL~eni-c6f73351d2e4c5dfc",
+             "flow": {
+              "dscp": 0,
+              "dstIp": "10.1.0.4",
+              "dstPort": 9100,
+              "ecn": 0,
+              "fragmentOffset": 0,
+              "ingressNode": "i-fa4fbb4693c5906f8",
+              "ingressVrf": "default",
+              "ipProtocol": "TCP",
+              "packetLength": 512,
+              "srcIp": "10.0.10.4",
+              "srcPort": 49152,
+              "state": "NEW",
+              "tag": "tag",
+              "tcpFlagsAck": 0,
+              "tcpFlagsCwr": 0,
+              "tcpFlagsEce": 0,
+              "tcpFlagsFin": 0,
+              "tcpFlagsPsh": 0,
+              "tcpFlagsRst": 0,
+              "tcpFlagsSyn": 1,
+              "tcpFlagsUrg": 0
+             },
+             "type": "EGRESS_FILTER"
+            }
+           },
+           {
+            "type": "SetupSession",
+            "action": "SETUP_SESSION",
+            "detail": {
+             "incomingInterfaces": [
+              "eni-c6f73351d2e4c5dfc"
+             ],
+             "matchCriteria": {
+              "dstIp": "10.0.10.4",
+              "dstPort": 49152,
+              "ipProtocol": "TCP",
+              "srcIp": "10.1.0.4",
+              "srcPort": 9100
+             },
+             "sessionAction": {
+              "type": "Accept"
+             },
+             "sessionScope": {
+              "class": "org.batfish.datamodel.flow.IncomingSessionScope",
+              "incomingInterfaces": [
+               "eni-c6f73351d2e4c5dfc"
+              ]
+             }
+            }
+           },
+           {
+            "type": "ExitOutputInterface",
+            "action": "TRANSMITTED",
+            "detail": {
+             "outputInterface": {
+              "hostname": "i-fa4fbb4693c5906f8",
+              "interface": "eni-c6f73351d2e4c5dfc"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "node": {
+           "id": "node-subnet-a4e2b1ed87d3fd02a",
+           "name": "subnet-a4e2b1ed87d3fd02a"
+          },
+          "steps": [
+           {
+            "type": "EnterInputInterface",
+            "action": "RECEIVED",
+            "detail": {
+             "inputInterface": {
+              "hostname": "subnet-a4e2b1ed87d3fd02a",
+              "interface": "to-instances"
+             },
+             "inputVrf": "default"
+            }
+           },
+           {
+            "type": "Routing",
+            "action": "FORWARDED",
+            "detail": {
+             "arpIp": "169.254.0.1",
+             "forwardingDetail": {
+              "type": "ForwardedOutInterface",
+              "outputInterface": "vpc-5432864b4e94fca21-vrf-pcx-0d862b6fe0f78619f",
+              "resolvedNextHopIp": "169.254.0.1"
+             },
+             "outputInterface": "vpc-5432864b4e94fca21-vrf-pcx-0d862b6fe0f78619f",
+             "routes": [
+              {
+               "admin": 1,
+               "metric": 0,
+               "network": "10.1.0.0/16",
+               "nextHop": {
+                "type": "interface",
+                "interface": "vpc-5432864b4e94fca21-vrf-pcx-0d862b6fe0f78619f",
+                "ip": "169.254.0.1"
+               },
+               "nextHopIp": "169.254.0.1",
+               "protocol": "static"
+              }
+             ],
+             "vrf": "default"
+            }
+           },
+           {
+            "type": "Filter",
+            "action": "PERMITTED",
+            "detail": {
+             "filter": "acl-3309be0efae53e81f_egress",
+             "flow": {
+              "dscp": 0,
+              "dstIp": "10.1.0.4",
+              "dstPort": 9100,
+              "ecn": 0,
+              "fragmentOffset": 0,
+              "ingressNode": "i-fa4fbb4693c5906f8",
+              "ingressVrf": "default",
+              "ipProtocol": "TCP",
+              "packetLength": 512,
+              "srcIp": "10.0.10.4",
+              "srcPort": 49152,
+              "state": "NEW",
+              "tag": "tag",
+              "tcpFlagsAck": 0,
+              "tcpFlagsCwr": 0,
+              "tcpFlagsEce": 0,
+              "tcpFlagsFin": 0,
+              "tcpFlagsPsh": 0,
+              "tcpFlagsRst": 0,
+              "tcpFlagsSyn": 1,
+              "tcpFlagsUrg": 0
+             },
+             "inputInterface": "to-instances",
+             "type": "EGRESS_FILTER"
+            }
+           },
+           {
+            "type": "ExitOutputInterface",
+            "action": "TRANSMITTED",
+            "detail": {
+             "outputInterface": {
+              "hostname": "subnet-a4e2b1ed87d3fd02a",
+              "interface": "vpc-5432864b4e94fca21-vrf-pcx-0d862b6fe0f78619f"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "node": {
+           "id": "node-vpc-5432864b4e94fca21",
+           "name": "vpc-5432864b4e94fca21"
+          },
+          "steps": [
+           {
+            "type": "EnterInputInterface",
+            "action": "RECEIVED",
+            "detail": {
+             "inputInterface": {
+              "hostname": "vpc-5432864b4e94fca21",
+              "interface": "subnet-a4e2b1ed87d3fd02a-vrf-pcx-0d862b6fe0f78619f"
+             },
+             "inputVrf": "vrf-pcx-0d862b6fe0f78619f"
+            }
+           },
+           {
+            "type": "Routing",
+            "action": "FORWARDED",
+            "detail": {
+             "arpIp": "169.254.0.1",
+             "forwardingDetail": {
+              "type": "ForwardedOutInterface",
+              "outputInterface": "vpc-bcc3b205880d96fd6-pcx-0d862b6fe0f78619f",
+              "resolvedNextHopIp": "169.254.0.1"
+             },
+             "outputInterface": "vpc-bcc3b205880d96fd6-pcx-0d862b6fe0f78619f",
+             "routes": [
+              {
+               "admin": 1,
+               "metric": 0,
+               "network": "10.1.0.0/16",
+               "nextHop": {
+                "type": "interface",
+                "interface": "vpc-bcc3b205880d96fd6-pcx-0d862b6fe0f78619f",
+                "ip": "169.254.0.1"
+               },
+               "nextHopIp": "169.254.0.1",
+               "protocol": "static"
+              }
+             ],
+             "vrf": "vrf-pcx-0d862b6fe0f78619f"
+            }
+           },
+           {
+            "type": "ExitOutputInterface",
+            "action": "TRANSMITTED",
+            "detail": {
+             "outputInterface": {
+              "hostname": "vpc-5432864b4e94fca21",
+              "interface": "vpc-bcc3b205880d96fd6-pcx-0d862b6fe0f78619f"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "node": {
+           "id": "node-vpc-bcc3b205880d96fd6",
+           "name": "vpc-bcc3b205880d96fd6"
+          },
+          "steps": [
+           {
+            "type": "EnterInputInterface",
+            "action": "RECEIVED",
+            "detail": {
+             "inputInterface": {
+              "hostname": "vpc-bcc3b205880d96fd6",
+              "interface": "vpc-5432864b4e94fca21-pcx-0d862b6fe0f78619f"
+             },
+             "inputVrf": "vrf-pcx-0d862b6fe0f78619f"
+            }
+           },
+           {
+            "type": "Routing",
+            "action": "FORWARDED",
+            "detail": {
+             "arpIp": "169.254.0.1",
+             "forwardingDetail": {
+              "type": "ForwardedOutInterface",
+              "outputInterface": "subnet-4eb70afe8f6afbb91-vrf-pcx-0d862b6fe0f78619f",
+              "resolvedNextHopIp": "169.254.0.1"
+             },
+             "outputInterface": "subnet-4eb70afe8f6afbb91-vrf-pcx-0d862b6fe0f78619f",
+             "routes": [
+              {
+               "admin": 1,
+               "metric": 0,
+               "network": "10.1.0.0/24",
+               "nextHop": {
+                "type": "interface",
+                "interface": "subnet-4eb70afe8f6afbb91-vrf-pcx-0d862b6fe0f78619f",
+                "ip": "169.254.0.1"
+               },
+               "nextHopIp": "169.254.0.1",
+               "protocol": "static"
+              }
+             ],
+             "vrf": "vrf-pcx-0d862b6fe0f78619f"
+            }
+           },
+           {
+            "type": "ExitOutputInterface",
+            "action": "TRANSMITTED",
+            "detail": {
+             "outputInterface": {
+              "hostname": "vpc-bcc3b205880d96fd6",
+              "interface": "subnet-4eb70afe8f6afbb91-vrf-pcx-0d862b6fe0f78619f"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "node": {
+           "id": "node-subnet-4eb70afe8f6afbb91",
+           "name": "subnet-4eb70afe8f6afbb91"
+          },
+          "steps": [
+           {
+            "type": "EnterInputInterface",
+            "action": "RECEIVED",
+            "detail": {
+             "inputInterface": {
+              "hostname": "subnet-4eb70afe8f6afbb91",
+              "interface": "vpc-bcc3b205880d96fd6-vrf-pcx-0d862b6fe0f78619f"
+             },
+             "inputVrf": "default"
+            }
+           },
+           {
+            "type": "Filter",
+            "action": "PERMITTED",
+            "detail": {
+             "filter": "acl-79fbd7a2449e84dd5_ingress",
+             "flow": {
+              "dscp": 0,
+              "dstIp": "10.1.0.4",
+              "dstPort": 9100,
+              "ecn": 0,
+              "fragmentOffset": 0,
+              "ingressNode": "i-fa4fbb4693c5906f8",
+              "ingressVrf": "default",
+              "ipProtocol": "TCP",
+              "packetLength": 512,
+              "srcIp": "10.0.10.4",
+              "srcPort": 49152,
+              "state": "NEW",
+              "tag": "tag",
+              "tcpFlagsAck": 0,
+              "tcpFlagsCwr": 0,
+              "tcpFlagsEce": 0,
+              "tcpFlagsFin": 0,
+              "tcpFlagsPsh": 0,
+              "tcpFlagsRst": 0,
+              "tcpFlagsSyn": 1,
+              "tcpFlagsUrg": 0
+             },
+             "inputInterface": "vpc-bcc3b205880d96fd6-vrf-pcx-0d862b6fe0f78619f",
+             "type": "INGRESS_FILTER"
+            }
+           },
+           {
+            "type": "Routing",
+            "action": "FORWARDED",
+            "detail": {
+             "forwardingDetail": {
+              "type": "ForwardedOutInterface",
+              "outputInterface": "to-instances"
+             },
+             "outputInterface": "to-instances",
+             "routes": [
+              {
+               "admin": 0,
+               "metric": 0,
+               "network": "10.1.0.0/24",
+               "nextHop": {
+                "type": "interface",
+                "interface": "to-instances"
+               },
+               "protocol": "connected"
+              }
+             ],
+             "vrf": "default"
+            }
+           },
+           {
+            "type": "ExitOutputInterface",
+            "action": "TRANSMITTED",
+            "detail": {
+             "outputInterface": {
+              "hostname": "subnet-4eb70afe8f6afbb91",
+              "interface": "to-instances"
+             }
+            }
+           }
+          ]
+         },
+         {
+          "node": {
+           "id": "node-i-e19e2b2fbd9b74741",
+           "name": "i-e19e2b2fbd9b74741"
+          },
+          "steps": [
+           {
+            "type": "EnterInputInterface",
+            "action": "RECEIVED",
+            "detail": {
+             "inputInterface": {
+              "hostname": "i-e19e2b2fbd9b74741",
+              "interface": "eni-e8372612d6ae3cf99"
+             },
+             "inputVrf": "default"
+            }
+           },
+           {
+            "type": "Filter",
+            "action": "DENIED",
+            "detail": {
+             "filter": "~INGRESS_ACL~eni-e8372612d6ae3cf99",
+             "flow": {
+              "dscp": 0,
+              "dstIp": "10.1.0.4",
+              "dstPort": 9100,
+              "ecn": 0,
+              "fragmentOffset": 0,
+              "ingressNode": "i-fa4fbb4693c5906f8",
+              "ingressVrf": "default",
+              "ipProtocol": "TCP",
+              "packetLength": 512,
+              "srcIp": "10.0.10.4",
+              "srcPort": 49152,
+              "state": "NEW",
+              "tag": "tag",
+              "tcpFlagsAck": 0,
+              "tcpFlagsCwr": 0,
+              "tcpFlagsEce": 0,
+              "tcpFlagsFin": 0,
+              "tcpFlagsPsh": 0,
+              "tcpFlagsRst": 0,
+              "tcpFlagsSyn": 1,
+              "tcpFlagsUrg": 0
+             },
+             "inputInterface": "eni-e8372612d6ae3cf99",
+             "type": "INGRESS_FILTER"
+            }
+           }
+          ]
+         }
+        ]
+       }
+      ],
+      "New_Sessions": [
+       "i-fa4fbb4693c5906f8"
+      ],
+      "Reverse_Flow": null,
+      "Reverse_Traces": []
+     }
+    ],
+    "summary": {
+     "notes": "Found 1 results",
+     "numFailed": 0,
+     "numPassed": 0,
+     "numResults": 1
+    },
+    "warnings": []
+   }
+  ],
+  "question": {
+   "class": "org.batfish.question.traceroute.BidirectionalTracerouteQuestion",
+   "headers": {
+    "applications": null,
+    "dscps": null,
+    "dstIps": "10.1.0.4",
+    "dstPorts": "9100",
+    "ecns": null,
+    "fragmentOffsets": null,
+    "icmpCodes": null,
+    "icmpTypes": null,
+    "ipProtocols": "TCP",
+    "packetLengths": null,
+    "srcIps": null,
+    "srcPorts": null,
+    "tcpFlags": null
+   },
+   "ignoreFilters": false,
+   "maxTraces": 32,
+   "startLocation": "i-fa4fbb4693c5906f8",
+   "assertion": null,
+   "differential": false,
+   "displayHints": null,
+   "exclusions": null,
+   "includeOneTableKeys": true,
+   "instance": {
+    "description": "Traces the path(s) for the specified flow, along with path(s) for reverse flows.",
+    "instanceName": "__bidirectionalTraceroute_b8e2de91-1cf8-4a20-9a21-16091b1dcec0",
+    "longDescription": "This question performs a virtual traceroute in the network from a starting node. A destination IP and ingress (source) node must be specified. Other IP headers are given default values if unspecified.\nIf the trace succeeds, a traceroute is performed in the reverse direction.",
+    "orderedVariableNames": [
+     "startLocation",
+     "headers",
+     "maxTraces",
+     "ignoreFilters"
+    ],
+    "tags": [
+     "dataplane",
+     "traceroute"
+    ],
+    "variables": {
+     "headers": {
+      "allowedValues": [],
+      "description": "Packet header constraints.",
+      "displayName": "Headers",
+      "fields": {
+       "applications": {
+        "optional": true,
+        "type": "applicationSpec"
+       },
+       "dscps": {
+        "optional": true,
+        "type": null
+       },
+       "dstIps": {
+        "optional": false,
+        "type": "ipSpaceSpec"
+       },
+       "dstPorts": {
+        "optional": true,
+        "type": null
+       },
+       "ecns": {
+        "optional": true,
+        "type": null
+       },
+       "flowStates": {
+        "optional": true,
+        "type": null
+       },
+       "fragmentOffsets": {
+        "optional": true,
+        "type": null
+       },
+       "icmpCodes": {
+        "optional": true,
+        "type": null
+       },
+       "icmpTypes": {
+        "optional": true,
+        "type": null
+       },
+       "ipProtocols": {
+        "optional": true,
+        "type": "ipProtocolSpec"
+       },
+       "packetLengths": {
+        "optional": true,
+        "type": null
+       },
+       "srcIps": {
+        "optional": true,
+        "type": "ipSpaceSpec"
+       },
+       "srcPorts": {
+        "optional": true,
+        "type": null
+       },
+       "tcpFlags": {
+        "optional": true,
+        "type": null
+       }
+      },
+      "longDescription": null,
+      "minElements": null,
+      "minLength": null,
+      "optional": false,
+      "type": "headerConstraint",
+      "value": {
+       "applications": null,
+       "dscps": null,
+       "dstIps": "10.1.0.4",
+       "dstPorts": "9100",
+       "ecns": null,
+       "fragmentOffsets": null,
+       "icmpCodes": null,
+       "icmpTypes": null,
+       "ipProtocols": [
+        "tcp"
+       ],
+       "packetLengths": null,
+       "srcIps": null,
+       "srcPorts": null,
+       "tcpFlags": null
+      },
+      "values": []
+     },
+     "ignoreFilters": {
+      "allowedValues": [],
+      "description": "If set, filters/ACLs encountered along the path are ignored.",
+      "displayName": "Ignore Filters",
+      "fields": null,
+      "longDescription": null,
+      "minElements": null,
+      "minLength": null,
+      "optional": true,
+      "type": "boolean",
+      "values": []
+     },
+     "maxTraces": {
+      "allowedValues": [],
+      "description": "Limit the number of traces returned.",
+      "displayName": "Max Traces",
+      "fields": null,
+      "longDescription": null,
+      "minElements": null,
+      "minLength": null,
+      "optional": true,
+      "type": "integer",
+      "values": []
+     },
+     "startLocation": {
+      "allowedValues": [],
+      "description": "Location (node and interface combination) to start tracing from.",
+      "displayName": "Start Location",
+      "fields": null,
+      "longDescription": null,
+      "minElements": null,
+      "minLength": 1,
+      "optional": false,
+      "type": "locationSpec",
+      "value": "i-fa4fbb4693c5906f8",
+      "values": []
+     }
+    }
+   }
+  },
+  "status": "SUCCESS",
+  "summary": {
+   "notes": "Found 1 results",
+   "numFailed": 0,
+   "numPassed": 0,
+   "numResults": 1
+  }
+ }
+}

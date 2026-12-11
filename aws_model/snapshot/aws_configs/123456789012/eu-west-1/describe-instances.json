@@ -1,7 +1,7 @@
 {
  "Reservations": [
   {
-   "ReservationId": "r-6de818853094626e4",
+   "ReservationId": "r-3564edf5440e34ba2",
    "OwnerId": "123456789012",
    "Groups": [],
    "Instances": [
@@ -11,22 +11,22 @@
       {
        "DeviceName": "/dev/sda1",
        "Ebs": {
-        "AttachTime": "2026-12-11 13:55:48+00:00",
+        "AttachTime": "2026-12-11 14:20:07+00:00",
         "DeleteOnTermination": true,
         "Status": "attached",
-        "VolumeId": "vol-4466a7abc43358c3f"
+        "VolumeId": "vol-a918ef9f666fc338b"
        }
       }
      ],
-     "ClientToken": "f4e234c9-0c35-4352-8842-57251a12efa6",
+     "ClientToken": "709157fd-1b75-433a-9359-66f4b0518f6c",
      "EbsOptimized": false,
      "Hypervisor": "xen",
      "NetworkInterfaces": [
       {
        "Association": {},
        "Attachment": {
-        "AttachTime": "2026-12-11 13:55:48+00:00",
-        "AttachmentId": "eni-attach-561ee029d53c505e6",
+        "AttachTime": "2026-12-11 14:20:07+00:00",
+        "AttachmentId": "eni-attach-23bb7f991cc3d2165",
         "DeleteOnTermination": false,
         "DeviceIndex": 0,
         "Status": "attached",
@@ -35,13 +35,13 @@
        "Description": "Primary network interface",
        "Groups": [
         {
-         "GroupId": "sg-4fb891731a54934f2",
-         "GroupName": "observer"
+         "GroupId": "sg-532f744c92cba91a6",
+         "GroupName": "peer-app"
         }
        ],
        "Ipv6Addresses": [],
-       "MacAddress": "02:00:00:4e:19:0b",
-       "NetworkInterfaceId": "eni-82bcaab0dd97f1710",
+       "MacAddress": "02:00:00:00:ac:0f",
+       "NetworkInterfaceId": "eni-e8372612d6ae3cf99",
        "OwnerId": "123456789012",
        "PrivateIpAddress": "10.1.0.4",
        "PrivateIpAddresses": [
@@ -52,8 +52,8 @@
        ],
        "SourceDestCheck": true,
        "Status": "in-use",
-       "SubnetId": "subnet-4005f6dd0ac3a4a69",
-       "VpcId": "vpc-9795461a5c4022693",
+       "SubnetId": "subnet-4eb70afe8f6afbb91",
+       "VpcId": "vpc-bcc3b205880d96fd6",
        "InterfaceType": "interface"
       }
      ],
@@ -61,8 +61,8 @@
      "RootDeviceType": "ebs",
      "SecurityGroups": [
       {
-       "GroupId": "sg-4fb891731a54934f2",
-       "GroupName": "observer"
+       "GroupId": "sg-532f744c92cba91a6",
+       "GroupName": "peer-app"
       }
      ],
      "SourceDestCheck": true,
@@ -74,7 +74,7 @@
      "Tags": [
       {
        "Key": "Name",
-       "Value": "observer-1"
+       "Value": "peer-1"
       }
      ],
      "VirtualizationType": "hvm",
@@ -87,7 +87,7 @@
       "HttpProtocolIpv6": "disabled",
       "InstanceMetadataTags": "disabled"
      },
-     "InstanceId": "i-c08353591671d98f3",
+     "InstanceId": "i-e19e2b2fbd9b74741",
      "ImageId": "ami-12c6146b",
      "State": {
       "Code": 16,
@@ -98,7 +98,7 @@
      "AmiLaunchIndex": 0,
      "ProductCodes": [],
      "InstanceType": "t3.micro",
-     "LaunchTime": "2026-12-11 13:55:48+00:00",
+     "LaunchTime": "2026-12-11 14:20:07+00:00",
      "Placement": {
       "GroupName": "",
       "Tenancy": "default",
@@ -108,8 +108,8 @@
      "Monitoring": {
       "State": "disabled"
      },
-     "SubnetId": "subnet-4005f6dd0ac3a4a69",
-     "VpcId": "vpc-9795461a5c4022693",
+     "SubnetId": "subnet-4eb70afe8f6afbb91",
+     "VpcId": "vpc-bcc3b205880d96fd6",
      "PrivateIpAddress": "10.1.0.4"
     }
    ]

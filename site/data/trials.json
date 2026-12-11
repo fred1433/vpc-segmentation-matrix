@@ -1,6 +1,6 @@
 {
  "meta": {
-  "executed_utc": "2026-12-11T13:50:57+00:00",
+  "executed_utc": "2026-12-11T14:19:09+00:00",
   "kernel": "Linux 6.8.0-117-generic",
   "iptables": "iptables v1.8.10 (nf_tables)",
   "access_level": "root inside a disposable local container; no credentials involved",
@@ -32,22 +32,22 @@
    "port": 5432,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:00.024+00:00",
+    "started_utc": "2026-12-11T14:19:15.138+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.1.10:57932"
+    "local_endpoint": "10.10.1.10:46190"
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:00.452+00:00",
+    "started_utc": "2026-12-11T14:19:15.888+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:50218"
+    "local_endpoint": "10.10.2.254:37458"
    },
    "counter_deltas": {
     "rule 1": 6,
@@ -63,7 +63,7 @@
     "rule 6": "DROP"
    },
    "listener_lines": [
-    "2026-12-11T13:51:00.027+00:00 db accepted 10.10.1.10:57932 -> :5432"
+    "2026-12-11T14:19:15.138+00:00 db accepted 10.10.1.10:46190 -> :5432"
    ],
    "evidence_dir": "evidence/R1/T-01"
   },
@@ -88,25 +88,25 @@
    "port": 22,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:00.797+00:00",
+    "started_utc": "2026-12-11T14:19:16.582+00:00",
     "target": "10.10.2.20:22",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.1.10:42268"
+    "local_endpoint": "10.10.1.10:34066"
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:01.142+00:00",
+    "started_utc": "2026-12-11T14:19:17.095+00:00",
     "target": "10.10.2.20:22",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
-    "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:46550"
+    "elapsed_ms": 1,
+    "local_endpoint": "10.10.2.254:47812"
    },
    "counter_deltas": {
-    "rule 1": 5,
+    "rule 1": 6,
     "rule 5": 1
    },
    "counter_targets": {
@@ -119,7 +119,7 @@
     "rule 6": "DROP"
    },
    "listener_lines": [
-    "2026-12-11T13:51:00.797+00:00 db accepted 10.10.1.10:42268 -> :22"
+    "2026-12-11T14:19:16.584+00:00 db accepted 10.10.1.10:34066 -> :22"
    ],
    "evidence_dir": "evidence/R1/T-02"
   },
@@ -144,22 +144,22 @@
    "port": 6379,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:01.514+00:00",
+    "started_utc": "2026-12-11T14:19:17.554+00:00",
     "target": "10.10.2.21:6379",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.1.10:38822"
+    "local_endpoint": "10.10.1.10:51578"
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:01.916+00:00",
+    "started_utc": "2026-12-11T14:19:18.007+00:00",
     "target": "10.10.2.21:6379",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:57502"
+    "local_endpoint": "10.10.2.254:36520"
    },
    "counter_deltas": {
     "rule 1": 5,
@@ -175,7 +175,7 @@
     "rule 6": "DROP"
    },
    "listener_lines": [
-    "2026-12-11T13:51:01.515+00:00 cache accepted 10.10.1.10:38822 -> :6379"
+    "2026-12-11T14:19:17.555+00:00 cache accepted 10.10.1.10:51578 -> :6379"
    ],
    "evidence_dir": "evidence/R1/T-03"
   },
@@ -200,21 +200,21 @@
    "port": 2049,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:02.274+00:00",
+    "started_utc": "2026-12-11T14:19:18.355+00:00",
     "target": "10.10.2.22:2049",
     "timeout_s": 3.0,
     "result": "timeout",
     "errno": null,
-    "elapsed_ms": 3010,
+    "elapsed_ms": 3007,
     "local_endpoint": null
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:05.660+00:00",
+    "started_utc": "2026-12-11T14:19:21.695+00:00",
     "target": "10.10.2.22:2049",
     "timeout_s": 3.0,
     "result": "timeout",
     "errno": null,
-    "elapsed_ms": 3012,
+    "elapsed_ms": 3008,
     "local_endpoint": null
    },
    "counter_deltas": {
@@ -253,22 +253,22 @@
    "port": 5432,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:09.065+00:00",
+    "started_utc": "2026-12-11T14:19:25.045+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "timeout",
     "errno": null,
-    "elapsed_ms": 3014,
+    "elapsed_ms": 3005,
     "local_endpoint": null
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:12.426+00:00",
+    "started_utc": "2026-12-11T14:19:28.393+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:52156"
+    "local_endpoint": "10.10.2.254:46320"
    },
    "counter_deltas": {
     "rule 6": 3
@@ -306,7 +306,7 @@
    "port": 8080,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:12.796+00:00",
+    "started_utc": "2026-12-11T14:19:28.741+00:00",
     "target": "10.10.1.10:8080",
     "timeout_s": 3.0,
     "result": "timeout",
@@ -315,13 +315,13 @@
     "local_endpoint": null
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:16.135+00:00",
+    "started_utc": "2026-12-11T14:19:32.192+00:00",
     "target": "10.10.1.10:8080",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.1.254:48048"
+    "local_endpoint": "10.10.1.254:54182"
    },
    "counter_deltas": {
     "policy": 3
@@ -359,22 +359,22 @@
    "port": 22,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:17.564+00:00",
+    "started_utc": "2026-12-11T14:19:33.770+00:00",
     "target": "10.10.2.20:22",
     "timeout_s": 3.0,
     "result": "timeout",
     "errno": null,
-    "elapsed_ms": 3011,
+    "elapsed_ms": 3007,
     "local_endpoint": null
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:20.924+00:00",
+    "started_utc": "2026-12-11T14:19:37.117+00:00",
     "target": "10.10.2.20:22",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:37218"
+    "local_endpoint": "10.10.2.254:51728"
    },
    "counter_deltas": {
     "policy": 3
@@ -411,22 +411,22 @@
    "port": 5432,
    "initiated_by": "source",
    "probe": {
-    "started_utc": "2026-12-11T13:51:21.309+00:00",
+    "started_utc": "2026-12-11T14:19:37.528+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.1.10:40036"
+    "local_endpoint": "10.10.1.10:35910"
    },
    "control": {
-    "started_utc": "2026-12-11T13:51:21.685+00:00",
+    "started_utc": "2026-12-11T14:19:38.151+00:00",
     "target": "10.10.2.20:5432",
     "timeout_s": 3.0,
     "result": "handshake_completed",
     "errno": 0,
     "elapsed_ms": 0,
-    "local_endpoint": "10.10.2.254:44976"
+    "local_endpoint": "10.10.2.254:44160"
    },
    "counter_deltas": {
     "rule 1": 6,
@@ -441,7 +441,7 @@
     "rule 5": "DROP"
    },
    "listener_lines": [
-    "2026-12-11T13:51:21.310+00:00 db accepted 10.10.1.10:40036 -> :5432"
+    "2026-12-11T14:19:37.532+00:00 db accepted 10.10.1.10:35910 -> :5432"
    ],
    "evidence_dir": "evidence/R2/T-08"
   }

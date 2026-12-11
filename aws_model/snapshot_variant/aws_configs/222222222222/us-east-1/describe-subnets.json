@@ -1,0 +1,158 @@
+{
+ "Subnets": [
+  {
+   "AvailabilityZoneId": "use1-az6",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-bb56d3fbe22a8ba5f",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-bb56d3fbe22a8ba5f",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.0.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1a",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  },
+  {
+   "AvailabilityZoneId": "use1-az6",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-6ad90d1e88c1ecbea",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-6ad90d1e88c1ecbea",
+   "State": "available",
+   "VpcId": "vpc-a3c1b113156ffe16d",
+   "CidrBlock": "10.2.0.0/24",
+   "AvailableIpAddressCount": 250,
+   "AvailabilityZone": "us-east-1a",
+   "DefaultForAz": false,
+   "MapPublicIpOnLaunch": false
+  },
+  {
+   "AvailabilityZoneId": "use1-az1",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-275b6dba0d28b4ca0",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-275b6dba0d28b4ca0",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.16.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1b",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  },
+  {
+   "AvailabilityZoneId": "use1-az2",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-71e33fa3468bf27e0",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-71e33fa3468bf27e0",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.32.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1c",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  },
+  {
+   "AvailabilityZoneId": "use1-az4",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-41514aee0e58b81f7",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-41514aee0e58b81f7",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.48.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1d",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  },
+  {
+   "AvailabilityZoneId": "use1-az3",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-b01cf1928bea28558",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-b01cf1928bea28558",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.64.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1e",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  },
+  {
+   "AvailabilityZoneId": "use1-az5",
+   "OwnerId": "222222222222",
+   "AssignIpv6AddressOnCreation": false,
+   "Ipv6CidrBlockAssociationSet": [],
+   "Tags": [],
+   "SubnetArn": "arn:aws:ec2:us-east-1:222222222222:subnet/subnet-36dcb0292d581c630",
+   "Ipv6Native": false,
+   "PrivateDnsNameOptionsOnLaunch": {
+    "HostnameType": "ip-name",
+    "EnableResourceNameDnsARecord": false,
+    "EnableResourceNameDnsAAAARecord": false
+   },
+   "SubnetId": "subnet-36dcb0292d581c630",
+   "State": "available",
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "CidrBlock": "172.31.80.0/20",
+   "AvailableIpAddressCount": 4091,
+   "AvailabilityZone": "us-east-1f",
+   "DefaultForAz": true,
+   "MapPublicIpOnLaunch": true
+  }
+ ]
+}

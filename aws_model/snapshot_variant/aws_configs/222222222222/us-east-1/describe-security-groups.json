@@ -1,0 +1,73 @@
+{
+ "SecurityGroups": [
+  {
+   "GroupId": "sg-dd5b97ccadce1a0b0",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:222222222222:security-group/sg-dd5b97ccadce1a0b0",
+   "OwnerId": "222222222222",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-f59046bea12722bbe",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-a3c1b113156ffe16d",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:222222222222:security-group/sg-f59046bea12722bbe",
+   "OwnerId": "222222222222",
+   "GroupName": "default",
+   "Description": "default VPC security group",
+   "IpPermissions": []
+  },
+  {
+   "GroupId": "sg-8e4920fb761a8e85c",
+   "IpPermissionsEgress": [
+    {
+     "IpProtocol": "-1",
+     "UserIdGroupPairs": [],
+     "IpRanges": [
+      {
+       "CidrIp": "0.0.0.0/0"
+      }
+     ],
+     "Ipv6Ranges": [],
+     "PrefixListIds": []
+    }
+   ],
+   "Tags": [],
+   "VpcId": "vpc-a3c1b113156ffe16d",
+   "SecurityGroupArn": "arn:aws:ec2:us-east-1:222222222222:security-group/sg-8e4920fb761a8e85c",
+   "OwnerId": "222222222222",
+   "GroupName": "staging-app",
+   "Description": "staging-app",
+   "IpPermissions": []
+  }
+ ]
+}

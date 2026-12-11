@@ -1,0 +1,44 @@
+{
+ "VpcPeeringConnections": [
+  {
+   "AccepterVpcInfo": {
+    "CidrBlock": "10.1.0.0/16",
+    "OwnerId": "123456789012",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-bcc3b205880d96fd6",
+    "Region": "eu-west-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.1.0.0/16"
+     }
+    ]
+   },
+   "RequesterVpcInfo": {
+    "CidrBlock": "10.0.0.0/16",
+    "OwnerId": "123456789012",
+    "PeeringOptions": {
+     "AllowDnsResolutionFromRemoteVpc": false,
+     "AllowEgressFromLocalClassicLinkToRemoteVpc": false,
+     "AllowEgressFromLocalVpcToRemoteClassicLink": false
+    },
+    "VpcId": "vpc-5432864b4e94fca21",
+    "Region": "us-east-1",
+    "CidrBlockSet": [
+     {
+      "CidrBlock": "10.0.0.0/16"
+     }
+    ]
+   },
+   "Status": {
+    "Code": "active",
+    "Message": "Active"
+   },
+   "Tags": [],
+   "VpcPeeringConnectionId": "pcx-0d862b6fe0f78619f"
+  }
+ ]
+}

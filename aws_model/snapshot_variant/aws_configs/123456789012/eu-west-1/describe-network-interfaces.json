@@ -1,0 +1,43 @@
+{
+ "NetworkInterfaces": [
+  {
+   "Attachment": {
+    "AttachTime": "2026-12-11 14:20:07+00:00",
+    "AttachmentId": "eni-attach-23bb7f991cc3d2165",
+    "DeleteOnTermination": false,
+    "DeviceIndex": 0,
+    "NetworkCardIndex": 0,
+    "InstanceId": "i-e19e2b2fbd9b74741",
+    "InstanceOwnerId": "123456789012",
+    "Status": "attached"
+   },
+   "AvailabilityZone": "eu-west-1a",
+   "Description": "Primary network interface",
+   "Groups": [
+    {
+     "GroupId": "sg-532f744c92cba91a6",
+     "GroupName": "peer-app"
+    }
+   ],
+   "InterfaceType": "interface",
+   "Ipv6Addresses": [],
+   "MacAddress": "02:00:00:00:ac:0f",
+   "NetworkInterfaceId": "eni-e8372612d6ae3cf99",
+   "OwnerId": "123456789012",
+   "PrivateIpAddress": "10.1.0.4",
+   "PrivateIpAddresses": [
+    {
+     "Primary": true,
+     "PrivateIpAddress": "10.1.0.4"
+    }
+   ],
+   "RequesterId": "AIDAIT2UOQQY3AUEMOTO",
+   "RequesterManaged": false,
+   "SourceDestCheck": true,
+   "Status": "in-use",
+   "SubnetId": "subnet-4eb70afe8f6afbb91",
+   "TagSet": [],
+   "VpcId": "vpc-bcc3b205880d96fd6"
+  }
+ ]
+}

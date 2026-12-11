@@ -36,3 +36,9 @@ def test_no_cell_filled_from_reverse_direction():
         for tid in c["trials"]:
             r = next(x for x in M["results"] if x["trial_id"] == tid)
             assert r["source"]["zone"] == c["source_zone"] and r["target"]["node"] == c["target_node"]
+
+def test_timeout_passed_by_the_firewall_is_said_so():
+    o = lab_matrix.observed_state(_t("timeout", {"rule 1": 3}, control="timeout"))
+    assert o["state"] == "indeterminate" and "passed the attempt" in o["summary"] and "rule 1 ACCEPT +3" in o["summary"]
+    t04 = next(r for r in M["results"] if r["trial_id"] == "T-04")
+    assert "passed the attempt (rule 4 ACCEPT +3)" in t04["observed"]["summary"]

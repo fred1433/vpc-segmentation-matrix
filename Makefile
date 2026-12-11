@@ -17,7 +17,7 @@ aws-export:     ## synthetic export with moto (AWS emulator), no account
 	$(PY) aws_model/make_export.py
 
 batfish-up:     ## Batfish listens on 127.0.0.1 only
-	docker run -d --rm --name $(BATFISH) -p 127.0.0.1:9996:9996 -p 127.0.0.1:9997:9997 batfish/batfish:latest >/dev/null
+	docker run -d --rm --name $(BATFISH) -p 127.0.0.1:9996:9996 -p 127.0.0.1:9997:9997 batfish/batfish@sha256:7909378197c5a3974f2e8180af58cef0ca17b74d1cd9ba39f2d1fddb64737e55 >/dev/null
 	@echo "waiting for Batfish"; for i in $$(seq 1 60); do curl -s -o /dev/null 127.0.0.1:9996 && break; sleep 2; done
 
 batfish-down:

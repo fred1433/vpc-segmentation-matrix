@@ -111,7 +111,7 @@ def main():
         allow(core, g["db"], 5432, group=g["app"])
         allow(core, g["cache"], 6379, group=g["app"])
         allow(core, g["files"], 2049, group=g["app"])
-        g_obs = sg(peer, v_peer, "observer")
+        g_peer = sg(peer, v_peer, "peer-app")
         g_stg = sg(stg, v_stg, "staging-app")
         # peer region -> db: by CIDR (the form AWS accepts across regions)
         allow(core, g["db"], 5432, cidr="10.1.0.0/16")
@@ -122,10 +122,10 @@ def main():
         except Exception as e:
             notes.append(f"emulator cannot store a cross-account group reference ({type(e).__name__}); CIDR 10.2.0.0/24 used instead")
             allow(core, g["cache"], 6379, cidr="10.2.0.0/24")
-        # deliberate: the peer-region observer lets the core app group in by group id, the form AWS refuses across Regions.
+        # deliberate: the peer-region group lets the core app group in by group id, the form AWS refuses across Regions.
         try:
-            allow(peer, g_obs, 9100, group=g["app"])
-            notes.append(f"emulator accepted a cross-region security-group reference ({g_obs} in {PEER_REGION} <- {g['app']} in {CORE_REGION})")
+            allow(peer, g_peer, 9100, group=g["app"])
+            notes.append(f"emulator accepted a cross-region security-group reference ({g_peer} in {PEER_REGION} <- {g['app']} in {CORE_REGION})")
         except Exception as e:
             notes.append(f"emulator refused the cross-region reference: {e}")
 
@@ -134,7 +134,7 @@ def main():
         instance(core, subnets["int-a"], g["db"], "db-1")
         instance(core, subnets["int-b"], g["cache"], "cache-1")
         instance(core, subnets["int-c"], g["files"], "files-1")
-        instance(peer, s_peer, g_obs, "observer-1")
+        instance(peer, s_peer, g_peer, "peer-1")
         instance(stg, s_stg, g_stg, "staging-1")
 
         for acct, region, client in ((core_acct, CORE_REGION, core), (core_acct, PEER_REGION, peer), (STG_ACCOUNT, CORE_REGION, stg)):
@@ -149,6 +149,17 @@ def main():
                     resp[key] = [pl for pl in resp[key] if "Cidrs" in pl]
                     if dropped:
                         notes.append(f"{acct}/{region}: {len(dropped)} prefix lists without Cidrs left out (emulator gap, unused by any rule)")
+                if key == "NetworkAcls":
+                    # AWS returns rule 32767 (deny all) in each direction; moto leaves it out of custom ACLs.
+                    # Written into the export, as AWS returns it, so that Batfish reads the same rules.
+                    for nacl in resp[key]:
+                        have = {e["Egress"] for e in nacl["Entries"] if e["RuleNumber"] == 32767}
+                        for egress in (False, True):
+                            if egress not in have:
+                                nacl["Entries"].append({"CidrBlock": "0.0.0.0/0", "Egress": egress, "Protocol": "-1",
+                                                        "RuleAction": "deny", "RuleNumber": 32767})
+                        if len(have) < 2:
+                            notes.append(f"{acct}/{region} {nacl['NetworkAclId']}: rule 32767 deny written for {2 - len(have)} direction(s) (emulator returned none)")
                 if key == "VpcPeeringConnections":
                     # moto leaves out CidrBlockSet, which AWS returns and Batfish reads
                     for pcx in resp[key]:

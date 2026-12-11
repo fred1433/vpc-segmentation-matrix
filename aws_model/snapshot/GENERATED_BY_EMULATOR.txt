@@ -1,14 +1,15 @@
 Synthetic export generated with moto, an AWS emulator. Not a live account.
 emulator cannot store a cross-account group reference (ClientError); CIDR 10.2.0.0/24 used instead
-emulator refused the cross-region reference: An error occurred (InvalidGroup.NotFound) when calling the AuthorizeSecurityGroupIngress operation: The security group 'sg-3849ce1b828c7dc4d' does not exist
-123456789012/us-east-1 pcx-21953d846c86cbac2 AccepterVpcInfo: CidrBlockSet added from CidrBlock
-123456789012/us-east-1 pcx-21953d846c86cbac2 RequesterVpcInfo: CidrBlockSet added from CidrBlock
-123456789012/us-east-1 pcx-c99eae6e5302145d8 AccepterVpcInfo: CidrBlockSet added from CidrBlock
-123456789012/us-east-1 pcx-c99eae6e5302145d8 RequesterVpcInfo: CidrBlockSet added from CidrBlock
+emulator refused the cross-region reference: An error occurred (InvalidGroup.NotFound) when calling the AuthorizeSecurityGroupIngress operation: The security group 'sg-6a1b91bdd5c07a2e6' does not exist
+123456789012/us-east-1 acl-8533a632cdd5b7f9f: rule 32767 deny written for 2 direction(s) (emulator returned none)
+123456789012/us-east-1 pcx-0d862b6fe0f78619f AccepterVpcInfo: CidrBlockSet added from CidrBlock
+123456789012/us-east-1 pcx-0d862b6fe0f78619f RequesterVpcInfo: CidrBlockSet added from CidrBlock
+123456789012/us-east-1 pcx-f9c1eaa1bb3e3a71d AccepterVpcInfo: CidrBlockSet added from CidrBlock
+123456789012/us-east-1 pcx-f9c1eaa1bb3e3a71d RequesterVpcInfo: CidrBlockSet added from CidrBlock
 123456789012/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)
-123456789012/eu-west-1 pcx-21953d846c86cbac2 AccepterVpcInfo: CidrBlockSet added from CidrBlock
-123456789012/eu-west-1 pcx-21953d846c86cbac2 RequesterVpcInfo: CidrBlockSet added from CidrBlock
+123456789012/eu-west-1 pcx-0d862b6fe0f78619f AccepterVpcInfo: CidrBlockSet added from CidrBlock
+123456789012/eu-west-1 pcx-0d862b6fe0f78619f RequesterVpcInfo: CidrBlockSet added from CidrBlock
 123456789012/eu-west-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)
-222222222222/us-east-1 pcx-c99eae6e5302145d8 AccepterVpcInfo: CidrBlockSet added from CidrBlock
-222222222222/us-east-1 pcx-c99eae6e5302145d8 RequesterVpcInfo: CidrBlockSet added from CidrBlock
+222222222222/us-east-1 pcx-f9c1eaa1bb3e3a71d AccepterVpcInfo: CidrBlockSet added from CidrBlock
+222222222222/us-east-1 pcx-f9c1eaa1bb3e3a71d RequesterVpcInfo: CidrBlockSet added from CidrBlock
 222222222222/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)

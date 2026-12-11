@@ -7,7 +7,8 @@ REPO = "https://github.com/fred1433/vpc-segmentation-matrix"
 SITE = ROOT / "site"
 
 def served(name):
-    return name if name.endswith(".json") else name + ".txt"
+    """Name the raw file is served under: .json and .txt as they are, anything else gets .txt so it opens as text."""
+    return name if name.endswith((".json", ".txt")) else name + ".txt"
 
 def main():
     m = json.loads((ROOT / "results/matrix.json").read_text())

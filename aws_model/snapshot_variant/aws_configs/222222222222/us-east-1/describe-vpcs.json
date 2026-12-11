@@ -1,0 +1,44 @@
+{
+ "Vpcs": [
+  {
+   "OwnerId": "222222222222",
+   "InstanceTenancy": "default",
+   "Ipv6CidrBlockAssociationSet": [],
+   "CidrBlockAssociationSet": [
+    {
+     "AssociationId": "vpc-cidr-assoc-6b6aa4fee7ec38672",
+     "CidrBlock": "172.31.0.0/16",
+     "CidrBlockState": {
+      "State": "associated"
+     }
+    }
+   ],
+   "IsDefault": true,
+   "Tags": [],
+   "VpcId": "vpc-88ea2bbd559e949f4",
+   "State": "available",
+   "CidrBlock": "172.31.0.0/16",
+   "DhcpOptionsId": "default"
+  },
+  {
+   "OwnerId": "222222222222",
+   "InstanceTenancy": "default",
+   "Ipv6CidrBlockAssociationSet": [],
+   "CidrBlockAssociationSet": [
+    {
+     "AssociationId": "vpc-cidr-assoc-e4e981187c18fe88e",
+     "CidrBlock": "10.2.0.0/16",
+     "CidrBlockState": {
+      "State": "associated"
+     }
+    }
+   ],
+   "IsDefault": false,
+   "Tags": [],
+   "VpcId": "vpc-a3c1b113156ffe16d",
+   "State": "available",
+   "CidrBlock": "10.2.0.0/16",
+   "DhcpOptionsId": "default"
+  }
+ ]
+}

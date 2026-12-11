@@ -67,6 +67,6 @@ def unsupported(data):
                                            "detail": "Prefix list entries are not in the export (get-managed-prefix-list-entries)."})
         for eni in d.get("NetworkInterfaces", []):
             if eni.get("InterfaceType", "interface") not in ("interface",):
-                issues.append({"kind": "interface_type_not_modelled", "group": None, "references": eni["NetworkInterfaceId"],
+                issues.append({"kind": "interface_type_not_modelled", "group": None, "references": eni["NetworkInterfaceId"], "eni": eni["NetworkInterfaceId"],
                                "detail": f"Interface type {eni.get('InterfaceType')} is outside what this demo checks."})
     return issues

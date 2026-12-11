@@ -1,9 +1,9 @@
 {
- "started_utc": "2026-12-11T13:51:01.514+00:00",
+ "started_utc": "2026-12-11T14:19:17.554+00:00",
  "target": "10.10.2.21:6379",
  "timeout_s": 3.0,
  "result": "handshake_completed",
  "errno": 0,
  "elapsed_ms": 0,
- "local_endpoint": "10.10.1.10:38822"
+ "local_endpoint": "10.10.1.10:51578"
 }

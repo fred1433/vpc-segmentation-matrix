@@ -1,7 +1,7 @@
 {
  "Reservations": [
   {
-   "ReservationId": "r-289fc165b10c27a7d",
+   "ReservationId": "r-74bfa3eff6f051f54",
    "OwnerId": "222222222222",
    "Groups": [],
    "Instances": [
@@ -11,22 +11,22 @@
       {
        "DeviceName": "/dev/sda1",
        "Ebs": {
-        "AttachTime": "2026-12-11 13:55:48+00:00",
+        "AttachTime": "2026-12-11 14:20:07+00:00",
         "DeleteOnTermination": true,
         "Status": "attached",
-        "VolumeId": "vol-6deeb774e1ae0d061"
+        "VolumeId": "vol-d9bcdf449fc29ed04"
        }
       }
      ],
-     "ClientToken": "ffa6652c-149c-4807-be70-7969dabe8efa",
+     "ClientToken": "f6300450-506b-4c37-9462-296d219009ce",
      "EbsOptimized": false,
      "Hypervisor": "xen",
      "NetworkInterfaces": [
       {
        "Association": {},
        "Attachment": {
-        "AttachTime": "2026-12-11 13:55:48+00:00",
-        "AttachmentId": "eni-attach-003fb7c447ad7f9ce",
+        "AttachTime": "2026-12-11 14:20:07+00:00",
+        "AttachmentId": "eni-attach-a3ee5b9da85589711",
         "DeleteOnTermination": false,
         "DeviceIndex": 0,
         "Status": "attached",
@@ -35,13 +35,13 @@
        "Description": "Primary network interface",
        "Groups": [
         {
-         "GroupId": "sg-a5e99df6c5ca650d5",
+         "GroupId": "sg-8e4920fb761a8e85c",
          "GroupName": "staging-app"
         }
        ],
        "Ipv6Addresses": [],
-       "MacAddress": "02:00:00:dd:0b:92",
-       "NetworkInterfaceId": "eni-c63fcc6267d7709e0",
+       "MacAddress": "02:00:00:85:7f:88",
+       "NetworkInterfaceId": "eni-b1d7dd7536e535a67",
        "OwnerId": "222222222222",
        "PrivateIpAddress": "10.2.0.4",
        "PrivateIpAddresses": [
@@ -52,8 +52,8 @@
        ],
        "SourceDestCheck": true,
        "Status": "in-use",
-       "SubnetId": "subnet-45a34150e3577263e",
-       "VpcId": "vpc-535b5915713ce9358",
+       "SubnetId": "subnet-6ad90d1e88c1ecbea",
+       "VpcId": "vpc-a3c1b113156ffe16d",
        "InterfaceType": "interface"
       }
      ],
@@ -61,7 +61,7 @@
      "RootDeviceType": "ebs",
      "SecurityGroups": [
       {
-       "GroupId": "sg-a5e99df6c5ca650d5",
+       "GroupId": "sg-8e4920fb761a8e85c",
        "GroupName": "staging-app"
       }
      ],
@@ -87,7 +87,7 @@
       "HttpProtocolIpv6": "disabled",
       "InstanceMetadataTags": "disabled"
      },
-     "InstanceId": "i-1b97111b764230171",
+     "InstanceId": "i-173a2fa513551e6ef",
      "ImageId": "ami-12c6146b",
      "State": {
       "Code": 16,
@@ -98,7 +98,7 @@
      "AmiLaunchIndex": 0,
      "ProductCodes": [],
      "InstanceType": "t3.micro",
-     "LaunchTime": "2026-12-11 13:55:48+00:00",
+     "LaunchTime": "2026-12-11 14:20:07+00:00",
      "Placement": {
       "GroupName": "",
       "Tenancy": "default",
@@ -108,8 +108,8 @@
      "Monitoring": {
       "State": "disabled"
      },
-     "SubnetId": "subnet-45a34150e3577263e",
-     "VpcId": "vpc-535b5915713ce9358",
+     "SubnetId": "subnet-6ad90d1e88c1ecbea",
+     "VpcId": "vpc-a3c1b113156ffe16d",
      "PrivateIpAddress": "10.2.0.4"
     }
    ]

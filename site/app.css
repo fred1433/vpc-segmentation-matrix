@@ -185,8 +185,15 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 5.2vw
   .sheet-head { flex-direction: column; }
   .sheet-head__fields { flex-wrap: wrap; border-top: 1px solid var(--line); }
   .sheet-head__fields div { border-left: 0; padding: 6px 14px 6px 0; }
-  .opening { grid-template-columns: 1fr; grid-template-areas: "text" "film" "key"; padding-top: 22px; }
-  .key { margin-top: 22px; }
+  /* phone: the selected location comes before the legend */
+  main { display: flex; flex-direction: column; }
+  .opening { display: contents; }
+  .opening__text { order: 1; padding-top: 22px; }
+  .film { order: 2; margin-bottom: 32px; }
+  .register { order: 3; }
+  .key { order: 4; margin: 0 0 36px; }
+  .report { order: 5; }
+  .scope { order: 6; }
   .lede { font-size: 17px; }
   .rack { display: block; }
   .rack__corner, .bin { display: none; }
@@ -208,3 +215,8 @@ h1 { font-family: var(--display); font-weight: 700; font-size: clamp(42px, 5.2vw
 .aws td.id { white-space: nowrap; }
 .node { display: inline-flex; align-items: center; gap: 7px; white-space: nowrap; }
 .node__name { font-size: 13.5px; }
+
+.aws .why { display: block; font-size: 13.5px; color: var(--ink); margin-top: 3px; max-width: 30ch; }
+.aws .kind { display: block; font-family: var(--display); font-weight: 600; font-size: 13px; color: var(--blue); margin-top: 3px; white-space: nowrap; }
+.aws a.raw { display: inline-block; font-size: 12.5px; margin-top: 4px; }
+.rp-row p.rp-files { font-size: 12px; line-height: 1.7; color: var(--ink-2); margin-bottom: 12px; }

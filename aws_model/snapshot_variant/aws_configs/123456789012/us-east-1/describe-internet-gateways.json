@@ -1,0 +1,15 @@
+{
+ "InternetGateways": [
+  {
+   "Attachments": [
+    {
+     "State": "available",
+     "VpcId": "vpc-5432864b4e94fca21"
+    }
+   ],
+   "InternetGatewayId": "igw-2ec6f34a8e1bcc595",
+   "OwnerId": "123456789012",
+   "Tags": []
+  }
+ ]
+}

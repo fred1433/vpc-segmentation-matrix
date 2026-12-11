@@ -28,9 +28,16 @@ def observed_state(t):
         return {"state": "blocked_corroborated",
                 "summary": f"No answer within {p['timeout_s']:g} s; the firewall's drop counter rose ({', '.join(drops)}); the service answered a control attempt from the firewall",
                 "corroboration": {"drop_counters": drops, "control": c["result"], "listener_logged_source": False}}
+    accepts = {k: v for k, v in t["counter_deltas"].items() if t["counter_targets"].get(k) == "ACCEPT" and v > 0}
+    ctl = f"the control attempt from the firewall also failed ({c['result']})" if c["result"] != "handshake_completed" else None
+    if accepts and not drops:
+        passed = ", ".join(f"{k} ACCEPT +{v}" for k, v in accepts.items())
+        return {"state": "indeterminate",
+                "summary": f"No answer within {p['timeout_s']:g} s ({p['result']}). The firewall passed the attempt ({passed}) and the target stayed silent" + (f"; {ctl}" if ctl else "") + ". Not filtered by the firewall; whether the service is reachable is unknown",
+                "corroboration": {"drop_counters": [], "accept_counters": accepts, "control": c["result"]}}
     why = []
     if not drops: why.append("no drop counter rose")
-    if c["result"] != "handshake_completed": why.append(f"the control attempt from the firewall also failed ({c['result']})")
+    if ctl: why.append(ctl)
     return {"state": "indeterminate", "summary": f"No answer within {p['timeout_s']:g} s ({p['result']}); " + " and ".join(why) + ", so the cause cannot be told apart",
             "corroboration": {"drop_counters": drops, "control": c["result"]}}
 
@@ -65,7 +72,8 @@ def build():
         obs = observed_state(t)
         obs.update({"timeout_s": t["probe"]["timeout_s"], "client_result": t["probe"]["result"], "elapsed_ms": t["probe"]["elapsed_ms"], "started_utc": t["probe"]["started_utc"]})
         agree = None
-        if obs["state"] == "established": agree = ca["verdict"] == "allowed"
+        if ca["verdict"] == "unknown": agree = None
+        elif obs["state"] == "established": agree = ca["verdict"] == "allowed"
         elif obs["state"] == "blocked_corroborated": agree = ca["verdict"] == "blocked"
         results.append({
             "trial_id": t["trial_id"], "run": t["run"], "run_label": t["run_label"], "note": t["note"],

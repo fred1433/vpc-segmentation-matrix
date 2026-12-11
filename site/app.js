@@ -27,8 +27,8 @@
   var versions = {};
   M.results.forEach(function (r) { versions[r.run] = r.config_version; });
   $("hd-run").textContent = day(M.meta.executed_utc);
-  $("hd-versions").textContent = Object.keys(versions).map(function (k) { return k + " " + versions[k].slice(0, 7); }).join(", ");
-  $("hd-trials").textContent = M.results.length + " run, " + M.cells.filter(function (c) { return !c.trials.length; }).length + " locations not tested";
+  $("hd-versions").textContent = Object.keys(versions).map(function (k) { return k + " " + versions[k].slice(0, 12); }).join(", ");
+  $("hd-trials").textContent = M.results.length + " trials run, " + M.cells.filter(function (c) { return !c.trials.length; }).length + " locations not tested";
 
   function cellSummary(c) {
     if (!c.trials.length) return { viol: false, text: "Not tested: " + c.not_tested_reason };
@@ -88,12 +88,14 @@
     if (window.matchMedia("(max-width: 1100px)").matches) $("slip").scrollIntoView({ behavior: "smooth", block: "start" });
   });
 
+  // "db" for the database service on host db, "db admin" for the admin port on host db
+  function target(c) { return c.target_node + (c.target_service !== c.target_node ? " " + c.target_service : ""); }
   function field(label, body, extra) { return '<div class="field' + (extra || "") + '"><dt>' + label + "</dt><dd>" + body + "</dd></div>"; }
   function conds(list) { return '<ul class="conds">' + list.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>"; }
 
   function renderSlip(c) {
     var s = $("slip");
-    var head = '<div class="slip__head"><div class="slip__code">' + esc(c.cell_id) + '</div><h3 class="slip__title">' + esc(ZONES[c.source_zone].name) + " to " + esc(c.target_node) + " " + esc(c.target_service) + ", tcp/" + c.target_port + "</h3></div>";
+    var head = '<div class="slip__head"><div class="slip__code">' + esc(c.cell_id) + '</div><h3 class="slip__title">' + esc(ZONES[c.source_zone].name) + " to " + esc(target(c)) + ", tcp/" + c.target_port + "</h3></div>";
     if (!c.trials.length) {
       s.innerHTML = head + '<dl class="fields">' +
         field("Policy", '<span class="big">' + esc(c.policy.id) + ": " + esc(c.policy.decision) + "</span><br>" + esc(c.policy.text)) +
@@ -134,40 +136,52 @@
   function renderReport(c) {
     var page = $("report-page");
     if (!c.trials.length) {
-      page.innerHTML = "<h3>" + esc(ZONES[c.source_zone].name) + " zone to " + esc(c.target_node) + " tcp/" + c.target_port + ": not tested</h3>" +
+      page.innerHTML = "<h3>" + esc(ZONES[c.source_zone].name) + " zone to " + esc(target(c)) + ", tcp/" + c.target_port + ": not tested</h3>" +
         '<p class="rp-ref">Location <span class="id">' + esc(c.cell_id) + "</span></p>" +
         row("Scope", "<p>No trial was run for this location (" + esc(c.not_tested_reason) + "). The register leaves it empty rather than inferring it from another direction or another zone.</p>", "") +
         row("Policy checked", "<p>" + esc(c.policy.id) + " (" + esc(c.policy.decision) + "): " + esc(c.policy.text) + "</p>", "");
       return;
     }
+    // the entry is written for the trial selected in the slip; the other trials of the location follow it
     var trs = c.trials.map(function (t) { return R[t]; });
-    var first = trs[0], last = trs[trs.length - 1];
-    var r = R[sel.trial] || first;
-    var a = first.assessment;
+    var r = R[sel.trial] || trs[0];
+    var idx = trs.indexOf(r);
+    var later = trs.slice(idx + 1), earlier = trs.slice(0, idx);
+    var a = r.assessment;
+    var tname = esc(target(c));
     var title = a.verdict === "violation"
-      ? esc(r.target.node) + " tcp/" + r.port + " (" + esc(c.target_service) + ") reachable from the " + esc(ZONES[r.source.zone].name.toLowerCase()) + " zone"
-      : esc(ZONES[r.source.zone].name) + " zone to " + esc(r.target.node) + " tcp/" + r.port + ": " + VERDICT[last.assessment.verdict].toLowerCase();
+      ? tname + ", tcp/" + r.port + ", reachable from the " + esc(ZONES[r.source.zone].name.toLowerCase()) + " zone"
+      : esc(ZONES[r.source.zone].name) + " zone to " + tname + ", tcp/" + r.port + ": " + VERDICT[a.verdict].toLowerCase();
     var sevLine = a.severity
       ? '<p><span class="sev sev--viol">Severity: ' + esc(a.severity) + ".</span> " + esc(a.severity_reason) + "</p>"
-      : "<p>No severity: " + VERDICT[a.verdict].toLowerCase() + ".</p>";
+      : "<p>No severity: " + VERDICT[a.verdict].toLowerCase() + "." + (a.severity_reason ? " " + esc(a.severity_reason) : "") + "</p>";
     var evFiles = function (x) { return "<ul>" + x.evidence.links.map(function (l) { return '<li><a href="' + esc(l.href) + '" target="_blank" rel="noopener" class="id">' + esc(x.evidence.id + "/" + l.name) + "</a></li>"; }).join("") + "</ul>"; };
-    var retest = trs.length > 1
-      ? "<p>" + trs.slice(1).map(function (x) { return "Trial <span class=\"id\">" + x.trial_id + "</span> on ruleset <span class=\"id\">" + x.config_version + "</span> (" + esc(x.run_label) + "): " + STATE[x.observed.state][1].toLowerCase() + ". " + esc(x.observed.summary) + ". " + VERDICT[x.assessment.verdict] + "."; }).join("</p><p>") + "</p>"
-      : "<p>No retest recorded for this location.</p>";
-    var legit = a.verdict === "violation" ? M.results.filter(function (x) { return x.run === last.run && x.source.zone === r.source.zone && x.target.node === r.target.node && x.port !== r.port; })[0] : null;
-    if (legit) retest += "<p>The permitted path on the same host, trial <span class=\"id\">" + legit.trial_id + "</span> to tcp/" + legit.port + ": " + STATE[legit.observed.state][1].toLowerCase() + ", " + VERDICT[legit.assessment.verdict].toLowerCase() + ".</p>";
+    var line = function (x) { return "Trial <span class=\"id\">" + x.trial_id + "</span> on ruleset <span class=\"id\">" + x.config_version.slice(0, 12) + "</span> (" + esc(x.run_label) + "): " + STATE[x.observed.state][1].toLowerCase() + ". " + esc(x.observed.summary) + ". " + VERDICT[x.assessment.verdict] + "."; };
+    var evLine = function (x) { return '<p class="rp-files">' + x.evidence.links.map(function (l) { return '<a href="' + esc(l.href) + '" target="_blank" rel="noopener" class="id">' + esc(x.evidence.id + "/" + l.name) + "</a>"; }).join(" · ") + "</p>"; };
+    var retest = later.length
+      ? later.map(function (x) { return "<p>" + line(x) + "</p>" + evLine(x); }).join("")
+      : (earlier.length ? "<p>This trial is the retest. Earlier at this location:</p>" + earlier.map(function (x) { return "<p>" + line(x) + "</p>" + evLine(x); }).join("") : "<p>No retest recorded for this location.</p>");
+    var lastRun = trs[trs.length - 1].run;
+    var legit = trs.some(function (x) { return x.assessment.verdict === "violation"; })
+      ? M.results.filter(function (x) { return x.run === lastRun && x.source.zone === r.source.zone && x.target.node === r.target.node && x.port !== r.port; })[0] : null;
+    if (legit) retest += "<p>The permitted path on the same host, trial <span class=\"id\">" + legit.trial_id + "</span> to tcp/" + legit.port + ": " + STATE[legit.observed.state][1].toLowerCase() + ", " + VERDICT[legit.assessment.verdict].toLowerCase() + ".</p>" + evLine(legit);
+    var agreeTxt = r.config_and_observation_agree === null ? "The observation does not settle what the configuration says."
+      : (r.config_and_observation_agree ? "The configuration and the observation agree" + (a.verdict === "violation" ? ", and the policy still forbids the path: the finding comes from the policy, not from a mismatch." : ".") : "The configuration and the observation disagree.");
+    var nist = a.verdict === "violation"
+      ? 'NIST SP 800-115 §3.3, checks for firewall rulesets: “Each rule is still required” and “Rules enforce least privilege access, such as specifying only required IP addresses and ports”. Its example, given for router access lists: “rules that were added for temporary purposes are removed as soon as they are no longer needed”.'
+      : "Severity is set by the tester and motivated; it is not derived from an open port.";
     page.innerHTML = "<h3>" + title + "</h3>" +
-      '<p class="rp-ref">Location <span class="id">' + esc(c.cell_id) + "</span>, trials " + c.trials.map(function (t) { return '<span class="id">' + t + "</span>"; }).join(", ") + "</p>" +
-      row("Scope and starting point", "<p>Source " + esc(first.source.node) + " (" + first.source.ip + ") in the " + esc(ZONES[first.source.zone].name.toLowerCase()) + " zone; target " + esc(first.target.node) + " (" + first.target.ip + ") in the " + esc(ZONES[first.target.zone].name.toLowerCase()) + " zone; TCP port " + first.port + ", initiated by the source.</p>", "One source node, one port, one direction.") +
-      row("Executed, access level", "<p>" + day(first.observed.started_utc) + ", " + time(first.observed.started_utc) + ". " + esc(M.meta.access_level) + ".</p>", '<span class="id">' + esc(M.meta.kernel) + "</span><br><span class=\"id\">" + esc(M.meta.iptables) + "</span>") +
-      row("Policy checked", "<p>" + esc(first.policy.id) + " (" + esc(first.policy.decision) + "): " + esc(first.policy.text) + "</p>", "Policy file kept apart from the configuration it is checked against.") +
-      row("Configuration analysis", "<p>" + CA[first.configuration_analysis.verdict] + " on ruleset <span class=\"id\">" + first.config_version + "</span>, decided by:</p><ul>" + first.configuration_analysis.conditions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>", "NIST SP 800-115 §3.3 Ruleset Review") +
-      row("Procedure and result", "<p>One TCP connection attempt with a " + first.observed.timeout_s + "&#8239;s timeout, firewall counters read before and after, then a control attempt from the firewall to the same port. Result: " + STATE[first.observed.state][1].toLowerCase() + ". " + esc(first.observed.summary) + ". No payload was sent, no login was attempted and no data was read.</p>" + evFiles(first), "NIST SP 800-115 §4.2 Network Port and Service Identification") +
-      row("Interpretation", "<p>" + VERDICT[a.verdict] + ". " + (first.config_and_observation_agree ? "The configuration and the observation agree" + (a.verdict === "violation" ? ", and the policy still forbids the path: the finding comes from the policy, not from a mismatch." : ".") : "The observation does not settle what the configuration says.") + "</p>" + sevLine, "Severity is set by the tester and motivated; it is not derived from an open port.") +
+      '<p class="rp-ref">Location <span class="id">' + esc(c.cell_id) + "</span>, entry for trial <span class=\"id\">" + r.trial_id + "</span>" + (trs.length > 1 ? " (location trials " + c.trials.map(function (t) { return '<span class="id">' + t + "</span>"; }).join(", ") + ")" : "") + "</p>" +
+      row("Scope and starting point", "<p>Source " + esc(r.source.node) + " (" + r.source.ip + ") in the " + esc(ZONES[r.source.zone].name.toLowerCase()) + " zone; target " + esc(r.target.node) + " (" + r.target.ip + ") in the " + esc(ZONES[r.target.zone].name.toLowerCase()) + " zone; TCP port " + r.port + ", initiated by the source.</p>", "One source node, one port, one direction.") +
+      row("Executed, access level", "<p>" + day(r.observed.started_utc) + ", " + time(r.observed.started_utc) + ", run " + r.run + " (" + esc(r.run_label) + "). " + esc(M.meta.access_level) + ".</p>", '<span class="id">' + esc(M.meta.kernel) + "</span><br><span class=\"id\">" + esc(M.meta.iptables) + "</span>") +
+      row("Policy checked", "<p>" + esc(r.policy.id) + " (" + esc(r.policy.decision) + "): " + esc(r.policy.text) + "</p>", "Policy file kept apart from the configuration it is checked against.") +
+      row("Configuration analysis", "<p>" + CA[r.configuration_analysis.verdict] + " on ruleset <span class=\"id\">" + r.config_version.slice(0, 12) + "</span>, decided by:</p><ul>" + r.configuration_analysis.conditions.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>", "NIST SP 800-115 §3.3 Ruleset Review") +
+      row("Procedure and result", "<p>One TCP connection attempt with a " + r.observed.timeout_s + "&#8239;s timeout, firewall counters read before and after, then a control attempt from the firewall to the same port. Result: " + STATE[r.observed.state][1].toLowerCase() + ". " + esc(r.observed.summary) + ". No payload was sent, no login was attempted and no data was read.</p>" + evFiles(r), "NIST SP 800-115 §4.2 Network Port and Service Identification") +
+      row("Interpretation", "<p>" + VERDICT[a.verdict] + ". " + agreeTxt + "</p>" + sevLine, nist) +
       (a.remediation ? row("Remediation", "<p>" + esc(a.remediation) + "</p>", "") : "") +
-      row("Retest", retest, trs.length > 1 ? "Same source, target and port, new ruleset version." : "") +
-      row("Lateral movement", '<p class="rp-np">Not performed.</p><p>Initial identity: network position on ' + esc(first.source.node) + ", no credentials. Action attempted: none. Result: none.</p>", "NIST SP 800-115 §5.2.1 Penetration Testing Phases") +
-      row("Privilege escalation", '<p class="rp-np">Not performed.</p><p>Initial identity: network position on ' + esc(first.source.node) + ", no credentials. Action attempted: none. Result: none.</p>", "") +
+      row("Retest", retest, later.length || earlier.length ? "Same source, target and port, new ruleset version." : "") +
+      row("Lateral movement", '<p class="rp-np">Not performed.</p><p>Initial identity: network position on ' + esc(r.source.node) + ", no credentials. Action attempted: none. Result: none.</p>", "NIST SP 800-115 §5.2.1 Penetration Testing Phases") +
+      row("Privilege escalation", '<p class="rp-np">Not performed.</p><p>Initial identity: network position on ' + esc(r.source.node) + ", no credentials. Action attempted: none. Result: none.</p>", "") +
       row("Limits", "<p>A completed handshake shows that a path is open, not that the service behind it can be used. The result says nothing about other source nodes in the zone, about the reverse direction, or about other ports.</p>", "NIST SP 800-115 §8.2 Reporting");
   }
 
@@ -190,18 +204,24 @@
     var tag = function (n) { var t = tiers[n]; return '<span class="node"><span class="tag' + (t === "RGN" || t === "ACC" ? " tag--dock" : "") + '" title="' + names[t] + '">' + t + '</span><span class="node__name">' + esc(n) + "</span></span>"; };
     var V = { allowed: "Allowed by config", blocked: "Blocked by config", unknown: "Unknown: incomplete or unsupported model" };
     var rows = AWS.paths.concat(AWS.variant.paths).map(function (p) {
-      var expert = p.path_id === "A-04" || p.path_id === "A-05" || p.path_id === "A-09";
-      return '<tr' + (expert ? ' class="is-expert"' : "") + '><td class="id">' + p.path_id + "</td><td>" + tag(p.source) + "</td><td>" + tag(p.target) + '</td><td class="id">tcp/' + p.port + '</td><td class="v' + (p.verdict === "unknown" ? " v--unknown" : "") + '">' + V[p.verdict] +
-        '</td><td><details><summary>' + p.conditions.length + " condition" + (p.conditions.length > 1 ? "s" : "") + "</summary>" + conds(p.conditions) + '<div class="id">Batfish: ' + esc(p.batfish_forward) + (p.batfish_reverse ? ", reply " + esc(p.batfish_reverse) : "") + '</div></details></td><td class="obs">Not tested</td></tr>';
+      var expert = p.path_id === "A-04" || p.path_id === "A-05" || p.kind === "invalid_input_check";
+      var pid = '<span class="id">' + p.path_id + "</span>" + (p.kind === "invalid_input_check" ? '<span class="kind">Invalid-input check</span>' : "");
+      return '<tr' + (expert ? ' class="is-expert"' : "") + "><td>" + pid + "</td><td>" + tag(p.source) + "</td><td>" + tag(p.target) + '</td><td class="id">tcp/' + p.port + '</td><td><span class="v' + (p.verdict === "unknown" ? " v--unknown" : "") + '">' + V[p.verdict] +
+        '</span><span class="why">' + esc(p.explanation) + '</span></td><td><details><summary>' + p.conditions.length + " condition" + (p.conditions.length > 1 ? "s" : "") + "</summary>" + conds(p.conditions) + '<div class="id">Batfish: ' + esc(p.batfish_forward) + (p.batfish_reverse ? ", reply " + esc(p.batfish_reverse) : "") + '</div></details><a class="raw" href="' + esc(p.evidence) + '" target="_blank" rel="noopener">Batfish answer</a></td><td class="obs">Not tested</td></tr>';
     }).join("");
     var a04 = AWS.paths.filter(function (p) { return p.path_id === "A-04"; })[0];
     var a04rule = a04.conditions.filter(function (x) { return x.indexOf("decided at the target") === 0; })[0] || "";
+    var a08 = AWS.paths.filter(function (p) { return p.path_id === "A-08"; })[0];
+    var img = AWS.engine.image ? esc(AWS.engine.image.replace(/@sha256:([0-9a-f]{12})[0-9a-f]+/, "@sha256:$1")) : "batfish/batfish";
     $("aws-body").innerHTML =
       "<p>Reachability on AWS is computed by Batfish (open source, Apache 2.0), run locally. This tool adds the matrix, the conditions behind each location, the checks that force a location to unknown, and an empty observed column for a live test to fill. The export is synthetic, generated with an AWS emulator (moto), not a live account. Nothing on this model was observed: it is kept apart from the lab register above.</p>" +
       '<div class="dockline"><span><span class="tag">PUB</span> <span class="tag">PRV</span> <span class="tag">INT</span> three tiers over three Availability Zones</span><span><span class="tag tag--dock">RGN</span> peer VPC in another Region</span><span><span class="tag tag--dock">ACC</span> peer VPC in another account</span></div>' +
-      '<table class="aws"><thead><tr><th scope="col">Path</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Port</th><th scope="col">Configuration analysis</th><th scope="col">Conditions that decide it</th><th scope="col">Observed live</th></tr></thead><tbody>' + rows + "</tbody></table>" +
-      '<p class="note">Across the inter-Region peering, a security group can only admit the peer by CIDR: AWS does not accept a reference to a security group of a peer VPC in a different Region (AWS documentation, <a href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-security-groups.html">Update your security groups to reference peer security groups</a>, read on 11 Dec 2026). Path A-04 is admitted that way (' + esc(a04rule.replace("decided at the target by ", "")) + "). Path A-09 runs on a copy of the export edited by hand so that one rule names the peer group instead, the form AWS refuses. Batfish alone answers " + esc(AWS.variant.paths[0].batfish_forward) + ", so the location is shown as unknown, never as blocked.</p>" +
-      "<p>What Batfish handled here, checked by running it: both peerings converted once the export carried <code>CidrBlockSet</code>, which the emulator leaves out; A-08 crosses two peerings and comes back <code>NO_ROUTE</code>, since peering is not transitive.</p><p>What was done to the export, all recorded in <a href=\"data/aws_analysis.json\">aws_analysis.json</a>:</p><ul class=\"limits\">" + AWS.export_summary.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>";
+      '<table class="aws"><thead><tr><th scope="col">Path</th><th scope="col">From</th><th scope="col">To</th><th scope="col">Port</th><th scope="col">Configuration analysis</th><th scope="col">Conditions and raw answer</th><th scope="col">Observed live</th></tr></thead><tbody>' + rows + "</tbody></table>" +
+      '<p class="note">Across the inter-Region peering, a security group can only admit the peer by CIDR: AWS does not accept a reference to a security group of a peer VPC in a different Region (AWS documentation, <a href="https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-security-groups.html">Update your security groups to reference peer security groups</a>, read on 11 Dec 2026). Path A-04 is admitted that way (' + esc(a04rule.replace("decided at the target by ", "")) + "). Check A-09 runs on a copy of the export edited by hand so that one rule names the peer group instead, the form AWS refuses (the copy is in the repository, <code>aws_model/snapshot_variant</code>). Batfish alone answers " + esc(AWS.variant.paths[0].batfish_forward) + ", so the location is shown as unknown, never as blocked.</p>" +
+      "<p>How a Batfish answer becomes a verdict: allowed only when the forward trace is ACCEPTED and every reply trace is ACCEPTED; blocked when it is denied or has no route; unknown for anything else, a missing reply trace included. Each row links the complete answer, with the query and the snapshot fingerprint.</p>" +
+      "<p>" + esc(a08.path_id) + " has no route to its destination in this snapshot (Batfish: <code>" + esc(a08.batfish_forward) + "</code>). AWS VPC peering does not support transitive routing (<a href=\"https://docs.aws.amazon.com/vpc/latest/peering/vpc-peering-basics.html\">VPC peering basics</a>). Both peerings converted once the export carried <code>CidrBlockSet</code>, which the emulator leaves out.</p>" +
+      "<p>What was done to the export, all recorded in <a href=\"data/aws_analysis.json\">aws_analysis.json</a>:</p><ul class=\"limits\">" + AWS.export_summary.map(function (x) { return "<li>" + esc(x) + "</li>"; }).join("") + "</ul>" +
+      '<p class="src">Engine: <span class="id">' + img + "</span>, pybatfish " + esc(AWS.engine.pybatfish) + '. Export fingerprint <span class="id">' + esc(AWS.snapshot_sha256.slice(0, 12)) + "</span>, run " + day(AWS.generated_utc) + ".</p>";
   })();
 
   // export commands
@@ -210,7 +230,7 @@
     cmds.map(function (c) { return "aws ec2 " + c + " --region $REGION --output json > " + c + ".json"; }).join("\n");
 
   $("repro").innerHTML = "<p>Code, lab, Batfish runner and tests: <a href=\"" + window.SEG_REPO + "\">" + esc(window.SEG_REPO.replace("https://", "")) + "</a> (Apache 2.0). Docker and Python 3 are the only requirements; nothing reaches a cloud account.</p>" +
-    '<pre class="cmds">make lab        # builds the three zones, runs the eight trials, writes evidence/ and results/trials.json\nmake matrix     # results/matrix.json from the stored outputs only\nmake aws        # synthetic export, Batfish on 127.0.0.1, results/aws_analysis.json\nmake site       # this page\'s data, from the files above\nmake test</pre>' +
+    '<pre class="cmds">make setup        # .venv with moto, boto3, pybatfish, jsonschema, pytest\nmake lab          # builds the three zones, runs the eight trials, writes evidence/ and results/trials.json\nmake matrix       # results/matrix.json from the stored outputs only\nmake batfish-up   # Batfish on 127.0.0.1:9996, image pinned by digest\nmake aws          # synthetic export, then results/aws_analysis.json and evidence/aws/\nmake batfish-down\nmake site         # this page\'s data, from the files above\nmake test</pre>' +
     '<p>Raw files behind this page: <a href="data/trials.json">trials.json</a>, <a href="data/matrix.json">matrix.json</a>, <a href="data/aws_analysis.json">aws_analysis.json</a>, <a href="data/policy.json">policy.json</a>, <a href="data/findings.json">findings.json</a>, <a href="data/fw_v1.rules.txt">fw_v1.rules</a>, <a href="data/fw_v2.rules.txt">fw_v2.rules</a>.</p>';
 
   // initial selection, from the address if present

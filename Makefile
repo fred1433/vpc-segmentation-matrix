@@ -23,7 +23,9 @@ batfish-up:     ## Batfish listens on 127.0.0.1 only
 batfish-down:
 	-docker stop $(BATFISH) >/dev/null
 
-aws: aws-export ## needs batfish-up
+aws:            ## needs batfish-up
+	@curl -s -o /dev/null 127.0.0.1:9996 || { echo "Batfish is not answering on 127.0.0.1:9996. Run: make batfish-up"; exit 1; }
+	$(MAKE) aws-export
 	$(PY) -m segmatrix.aws_batfish
 
 site:

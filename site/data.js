@@ -1043,7 +1043,7 @@ window.SEG = {
 ]
 },
 "aws": {
-"generated_utc": "2026-12-11T13:51:44+00:00",
+"generated_utc": "2026-12-11T13:56:23+00:00",
 "engine": {
 "batfish_image": "batfish/batfish",
 "pybatfish": "2026.09.17.3748"
@@ -1051,21 +1051,21 @@ window.SEG = {
 "export_notes": [
 "Synthetic export generated with moto, an AWS emulator. Not a live account.",
 "emulator cannot store a cross-account group reference (ClientError); CIDR 10.2.0.0/24 used instead",
-"emulator refused the cross-region reference: An error occurred (InvalidGroup.NotFound) when calling the AuthorizeSecurityGroupIngress operation: The security group 'sg-1ba5596b3aa3b08fa' does not exist",
-"123456789012/us-east-1 pcx-a3ce7e5602bc61c73 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
-"123456789012/us-east-1 pcx-a3ce7e5602bc61c73 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
-"123456789012/us-east-1 pcx-3d9bfe4919be86158 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
-"123456789012/us-east-1 pcx-3d9bfe4919be86158 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+"emulator refused the cross-region reference: An error occurred (InvalidGroup.NotFound) when calling the AuthorizeSecurityGroupIngress operation: The security group 'sg-3849ce1b828c7dc4d' does not exist",
+"123456789012/us-east-1 pcx-21953d846c86cbac2 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+"123456789012/us-east-1 pcx-21953d846c86cbac2 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+"123456789012/us-east-1 pcx-c99eae6e5302145d8 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+"123456789012/us-east-1 pcx-c99eae6e5302145d8 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
 "123456789012/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)",
-"123456789012/eu-west-1 pcx-a3ce7e5602bc61c73 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
-"123456789012/eu-west-1 pcx-a3ce7e5602bc61c73 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+"123456789012/eu-west-1 pcx-21953d846c86cbac2 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+"123456789012/eu-west-1 pcx-21953d846c86cbac2 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
 "123456789012/eu-west-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)",
-"222222222222/us-east-1 pcx-3d9bfe4919be86158 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
-"222222222222/us-east-1 pcx-3d9bfe4919be86158 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
+"222222222222/us-east-1 pcx-c99eae6e5302145d8 AccepterVpcInfo: CidrBlockSet added from CidrBlock",
+"222222222222/us-east-1 pcx-c99eae6e5302145d8 RequesterVpcInfo: CidrBlockSet added from CidrBlock",
 "222222222222/us-east-1: 6 prefix lists without Cidrs left out (emulator gap, unused by any rule)"
 ],
 "nacl_notes": [
-"123456789012/us-east-1 acl-883bb5568b56ca6a6: implicit rule 32767 deny added for ingress, egress (emulator returned none)"
+"123456789012/us-east-1 acl-459384b2fde2641bb: implicit rule 32767 deny added for ingress, egress (emulator returned none)"
 ],
 "export_summary": [
 "Synthetic export generated with moto, an AWS emulator. Not a live account.",
@@ -1096,11 +1096,11 @@ window.SEG = {
 "batfish_forward": "ACCEPTED",
 "batfish_reverse": "ACCEPTED",
 "conditions": [
-"i-f3453b5829bb172c9: ~EGRESS_ACL~eni-a2d1dbd9be16fb28e PERMITTED",
-"subnet-d97734c5b46246204: acl-1662156b253c15015_egress PERMITTED",
-"subnet-461d414995f21fb26: acl-1662156b253c15015_ingress PERMITTED",
-"i-d22ea33a8cc54ee6f: ~INGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
-"decided at the target by sg-1ba5596b3aa3b08fa (app) ingress tcp/8080 from group sg-b5d9d2c86a09895cb"
+"i-92664e5cb8242b6e0: ~EGRESS_ACL~eni-c1911f18448b00f86 PERMITTED",
+"subnet-2855b27863a91c0bb: acl-822d966632fb8fb35_egress PERMITTED",
+"subnet-488091804fa772db7: acl-822d966632fb8fb35_ingress PERMITTED",
+"i-05bbc5b4a0a3cec5e: ~INGRESS_ACL~eni-ea3349c1d8d9d2da7 PERMITTED",
+"decided at the target by sg-3849ce1b828c7dc4d (app) ingress tcp/8080 from group sg-7ebc44034a0fccefc"
 ]
 },
 {
@@ -1112,10 +1112,10 @@ window.SEG = {
 "batfish_forward": "DENIED_IN",
 "batfish_reverse": null,
 "conditions": [
-"i-f3453b5829bb172c9: ~EGRESS_ACL~eni-a2d1dbd9be16fb28e PERMITTED",
-"subnet-d97734c5b46246204: acl-1662156b253c15015_egress PERMITTED",
-"subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
-"i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 DENIED",
+"i-92664e5cb8242b6e0: ~EGRESS_ACL~eni-c1911f18448b00f86 PERMITTED",
+"subnet-2855b27863a91c0bb: acl-822d966632fb8fb35_egress PERMITTED",
+"subnet-72b7dea21c910aa5a: acl-459384b2fde2641bb_ingress PERMITTED",
+"i-f26815acb393667fb: ~INGRESS_ACL~eni-b13b13903977a4b43 DENIED",
 "disposition DENIED_IN"
 ]
 },
@@ -1128,11 +1128,11 @@ window.SEG = {
 "batfish_forward": "ACCEPTED",
 "batfish_reverse": "ACCEPTED",
 "conditions": [
-"i-d22ea33a8cc54ee6f: ~EGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
-"subnet-461d414995f21fb26: acl-1662156b253c15015_egress PERMITTED",
-"subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
-"i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 PERMITTED",
-"decided at the target by sg-630e46c11af4408ef (db) ingress tcp/5432 from group sg-1ba5596b3aa3b08fa"
+"i-05bbc5b4a0a3cec5e: ~EGRESS_ACL~eni-ea3349c1d8d9d2da7 PERMITTED",
+"subnet-488091804fa772db7: acl-822d966632fb8fb35_egress PERMITTED",
+"subnet-72b7dea21c910aa5a: acl-459384b2fde2641bb_ingress PERMITTED",
+"i-f26815acb393667fb: ~INGRESS_ACL~eni-b13b13903977a4b43 PERMITTED",
+"decided at the target by sg-5f0c4974de5305058 (db) ingress tcp/5432 from group sg-3849ce1b828c7dc4d"
 ]
 },
 {
@@ -1144,14 +1144,14 @@ window.SEG = {
 "batfish_forward": "ACCEPTED",
 "batfish_reverse": "ACCEPTED",
 "conditions": [
-"i-004addd41a49bcb6a: ~EGRESS_ACL~eni-1d581c93605e0a6e1 PERMITTED",
-"subnet-fc9c436878071ed2e: route via peering",
-"subnet-fc9c436878071ed2e: acl-debc0bcb1fa2f0a9c_egress PERMITTED",
-"vpc-fb5cf6e98a4fbae9d: route via peering",
-"vpc-ce2d2cc058aeb8685: route via peering",
-"subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
-"i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 PERMITTED",
-"decided at the target by sg-630e46c11af4408ef (db) ingress tcp/5432 from CIDR 10.1.0.0/16"
+"i-c08353591671d98f3: ~EGRESS_ACL~eni-82bcaab0dd97f1710 PERMITTED",
+"subnet-4005f6dd0ac3a4a69: route via peering",
+"subnet-4005f6dd0ac3a4a69: acl-c9c84d032572dcf8c_egress PERMITTED",
+"vpc-9795461a5c4022693: route via peering",
+"vpc-345e4fd5dc329b695: route via peering",
+"subnet-72b7dea21c910aa5a: acl-459384b2fde2641bb_ingress PERMITTED",
+"i-f26815acb393667fb: ~INGRESS_ACL~eni-b13b13903977a4b43 PERMITTED",
+"decided at the target by sg-5f0c4974de5305058 (db) ingress tcp/5432 from CIDR 10.1.0.0/16"
 ]
 },
 {
@@ -1163,13 +1163,13 @@ window.SEG = {
 "batfish_forward": "DENIED_IN",
 "batfish_reverse": null,
 "conditions": [
-"i-d22ea33a8cc54ee6f: ~EGRESS_ACL~eni-158ae38ebc072acde PERMITTED",
-"subnet-461d414995f21fb26: route via peering",
-"subnet-461d414995f21fb26: acl-1662156b253c15015_egress PERMITTED",
-"vpc-ce2d2cc058aeb8685: route via peering",
-"vpc-fb5cf6e98a4fbae9d: route via peering",
-"subnet-fc9c436878071ed2e: acl-debc0bcb1fa2f0a9c_ingress PERMITTED",
-"i-004addd41a49bcb6a: ~INGRESS_ACL~eni-1d581c93605e0a6e1 DENIED",
+"i-05bbc5b4a0a3cec5e: ~EGRESS_ACL~eni-ea3349c1d8d9d2da7 PERMITTED",
+"subnet-488091804fa772db7: route via peering",
+"subnet-488091804fa772db7: acl-822d966632fb8fb35_egress PERMITTED",
+"vpc-345e4fd5dc329b695: route via peering",
+"vpc-9795461a5c4022693: route via peering",
+"subnet-4005f6dd0ac3a4a69: acl-c9c84d032572dcf8c_ingress PERMITTED",
+"i-c08353591671d98f3: ~INGRESS_ACL~eni-82bcaab0dd97f1710 DENIED",
 "disposition DENIED_IN"
 ]
 },
@@ -1182,14 +1182,14 @@ window.SEG = {
 "batfish_forward": "ACCEPTED",
 "batfish_reverse": "ACCEPTED",
 "conditions": [
-"i-0fd00eb9ea77d8e28: ~EGRESS_ACL~eni-2005d8b67678d5ceb PERMITTED",
-"subnet-e6fc1f79a53be182e: route via peering",
-"subnet-e6fc1f79a53be182e: acl-a94094c9ce14836f7_egress PERMITTED",
-"vpc-5642ffb7c9ff5dca5: route via peering",
-"vpc-ce2d2cc058aeb8685: route via peering",
-"subnet-861ed47fb62e25f3c: acl-883bb5568b56ca6a6_ingress PERMITTED",
-"i-1ec5c52ad93f077d4: ~INGRESS_ACL~eni-ddb0c228c8caaeaa7 PERMITTED",
-"decided at the target by sg-c53b6bfc446ae2962 (cache) ingress tcp/6379 from CIDR 10.2.0.0/24"
+"i-1b97111b764230171: ~EGRESS_ACL~eni-c63fcc6267d7709e0 PERMITTED",
+"subnet-45a34150e3577263e: route via peering",
+"subnet-45a34150e3577263e: acl-64fa8fc96271f8bec_egress PERMITTED",
+"vpc-535b5915713ce9358: route via peering",
+"vpc-345e4fd5dc329b695: route via peering",
+"subnet-8ef3af64320411d48: acl-459384b2fde2641bb_ingress PERMITTED",
+"i-2b832cc0024384771: ~INGRESS_ACL~eni-eaca0b2e199dbb661 PERMITTED",
+"decided at the target by sg-7ee59423fbca7763f (cache) ingress tcp/6379 from CIDR 10.2.0.0/24"
 ]
 },
 {
@@ -1201,13 +1201,13 @@ window.SEG = {
 "batfish_forward": "DENIED_IN",
 "batfish_reverse": null,
 "conditions": [
-"i-0fd00eb9ea77d8e28: ~EGRESS_ACL~eni-2005d8b67678d5ceb PERMITTED",
-"subnet-e6fc1f79a53be182e: route via peering",
-"subnet-e6fc1f79a53be182e: acl-a94094c9ce14836f7_egress PERMITTED",
-"vpc-5642ffb7c9ff5dca5: route via peering",
-"vpc-ce2d2cc058aeb8685: route via peering",
-"subnet-610b0fd6fdfad3669: acl-883bb5568b56ca6a6_ingress PERMITTED",
-"i-f0a2077ccede31272: ~INGRESS_ACL~eni-909c240858bd15f32 DENIED",
+"i-1b97111b764230171: ~EGRESS_ACL~eni-c63fcc6267d7709e0 PERMITTED",
+"subnet-45a34150e3577263e: route via peering",
+"subnet-45a34150e3577263e: acl-64fa8fc96271f8bec_egress PERMITTED",
+"vpc-535b5915713ce9358: route via peering",
+"vpc-345e4fd5dc329b695: route via peering",
+"subnet-72b7dea21c910aa5a: acl-459384b2fde2641bb_ingress PERMITTED",
+"i-f26815acb393667fb: ~INGRESS_ACL~eni-b13b13903977a4b43 DENIED",
 "disposition DENIED_IN"
 ]
 },
@@ -1220,8 +1220,8 @@ window.SEG = {
 "batfish_forward": "NO_ROUTE",
 "batfish_reverse": null,
 "conditions": [
-"i-004addd41a49bcb6a: ~EGRESS_ACL~eni-1d581c93605e0a6e1 PERMITTED",
-"subnet-fc9c436878071ed2e: RoutingStepDetail NO_ROUTE",
+"i-c08353591671d98f3: ~EGRESS_ACL~eni-82bcaab0dd97f1710 PERMITTED",
+"subnet-4005f6dd0ac3a4a69: RoutingStepDetail NO_ROUTE",
 "disposition NO_ROUTE"
 ]
 }
@@ -1231,8 +1231,8 @@ window.SEG = {
 "issues": [
 {
 "kind": "cross_region_group_reference",
-"group": "sg-50e82700f1b0323c2",
-"references": "sg-1ba5596b3aa3b08fa",
+"group": "sg-4fb891731a54934f2",
+"references": "sg-3849ce1b828c7dc4d",
 "detail": "A security group in another Region cannot be referenced across an inter-Region peering; AWS requires the peer VPC CIDR. The export holds a rule AWS would not accept, so the paths through this group are unknown."
 }
 ],

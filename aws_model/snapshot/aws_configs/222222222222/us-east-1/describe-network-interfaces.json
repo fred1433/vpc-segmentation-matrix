@@ -2,12 +2,12 @@
  "NetworkInterfaces": [
   {
    "Attachment": {
-    "AttachTime": "2026-12-11 13:51:31+00:00",
-    "AttachmentId": "eni-attach-7a22fa0cdbb8e8caf",
+    "AttachTime": "2026-12-11 13:55:48+00:00",
+    "AttachmentId": "eni-attach-003fb7c447ad7f9ce",
     "DeleteOnTermination": false,
     "DeviceIndex": 0,
     "NetworkCardIndex": 0,
-    "InstanceId": "i-0fd00eb9ea77d8e28",
+    "InstanceId": "i-1b97111b764230171",
     "InstanceOwnerId": "222222222222",
     "Status": "attached"
    },
@@ -15,14 +15,14 @@
    "Description": "Primary network interface",
    "Groups": [
     {
-     "GroupId": "sg-759fb688f5c8c3640",
+     "GroupId": "sg-a5e99df6c5ca650d5",
      "GroupName": "staging-app"
     }
    ],
    "InterfaceType": "interface",
    "Ipv6Addresses": [],
-   "MacAddress": "02:00:00:8a:ae:77",
-   "NetworkInterfaceId": "eni-2005d8b67678d5ceb",
+   "MacAddress": "02:00:00:dd:0b:92",
+   "NetworkInterfaceId": "eni-c63fcc6267d7709e0",
    "OwnerId": "222222222222",
    "PrivateIpAddress": "10.2.0.4",
    "PrivateIpAddresses": [
@@ -35,9 +35,9 @@
    "RequesterManaged": false,
    "SourceDestCheck": true,
    "Status": "in-use",
-   "SubnetId": "subnet-e6fc1f79a53be182e",
+   "SubnetId": "subnet-45a34150e3577263e",
    "TagSet": [],
-   "VpcId": "vpc-5642ffb7c9ff5dca5"
+   "VpcId": "vpc-535b5915713ce9358"
   }
  ]
 }

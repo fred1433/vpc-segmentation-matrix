@@ -6,7 +6,7 @@
    "Ipv6CidrBlockAssociationSet": [],
    "CidrBlockAssociationSet": [
     {
-     "AssociationId": "vpc-cidr-assoc-37f2ec922beea5cf3",
+     "AssociationId": "vpc-cidr-assoc-41694d95a3505996e",
      "CidrBlock": "172.31.0.0/16",
      "CidrBlockState": {
       "State": "associated"
@@ -15,7 +15,7 @@
    ],
    "IsDefault": true,
    "Tags": [],
-   "VpcId": "vpc-6679a0b7baa9a3d09",
+   "VpcId": "vpc-173acb002f6cd2600",
    "State": "available",
    "CidrBlock": "172.31.0.0/16",
    "DhcpOptionsId": "default"
@@ -26,7 +26,7 @@
    "Ipv6CidrBlockAssociationSet": [],
    "CidrBlockAssociationSet": [
     {
-     "AssociationId": "vpc-cidr-assoc-50c0dce72501b7166",
+     "AssociationId": "vpc-cidr-assoc-d3eb6cf1ab47595a9",
      "CidrBlock": "10.1.0.0/16",
      "CidrBlockState": {
       "State": "associated"
@@ -35,7 +35,7 @@
    ],
    "IsDefault": false,
    "Tags": [],
-   "VpcId": "vpc-fb5cf6e98a4fbae9d",
+   "VpcId": "vpc-9795461a5c4022693",
    "State": "available",
    "CidrBlock": "10.1.0.0/16",
    "DhcpOptionsId": "default"
